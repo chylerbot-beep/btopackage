@@ -43,8 +43,9 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-3">
               Btopackage.sg is an independent directory that helps Singapore BTO homeowners
-              compare renovation packages from HDB-licensed interior design firms. We are not a
-              renovation agency and we do not earn referral commissions.
+              compare renovation packages from HDB-licensed interior design firms. The site is free
+              for homeowners; Btopackage.sg may earn a partner referral fee when a renovation
+              project is confirmed with a Verified Partner.
             </p>
           </div>
 
@@ -205,7 +206,7 @@ export default function PrivacyPage() {
           </nav>
           <div className="flex flex-col gap-3 border-t border-[rgba(255,255,255,0.15)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
-              © 2026 Btopackage.sg · Independent directory · No referral fees
+              © 2026 Btopackage.sg · Independent Singapore BTO renovation directory
             </p>
           </div>
         </div>

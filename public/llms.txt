@@ -3,14 +3,14 @@
 Btopackage.sg helps Singapore BTO homeowners compare renovation packages from
 HDB-licensed interior design firms. Filter by flat type (3-room, 4-room, 5-room),
 see exact inclusions (carpentry footage, flooring type, what is NOT included),
-and WhatsApp firms directly — no referral fees, no middlemen.
+and WhatsApp firms directly.
 
 ## Key facts
 - All listed firms carry a verified HDB licence number
 - Packages show exact inclusions and exclusions, not just price
 - No lead forms — users contact firms directly via WhatsApp
 - Data sourced from public HDB licence registry and firm submissions
-- No referral commissions — firms pay a flat monthly listing fee only
+- Free for homeowners; Btopackage.sg may earn a partner referral fee when a renovation deal is confirmed with a Verified Partner
 
 ## Key pages
 - / — Browse and compare BTO renovation packages by flat type

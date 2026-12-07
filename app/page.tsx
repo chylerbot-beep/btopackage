@@ -377,7 +377,7 @@ export default async function Home() {
           </nav>
           <div className="flex flex-col gap-3 border-t border-[rgba(255,255,255,0.15)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
-              © 2026 Btopackage.sg · Independent directory · No referral fees
+              © 2026 Btopackage.sg · Independent Singapore BTO renovation directory
             </p>
           </div>
         </div>

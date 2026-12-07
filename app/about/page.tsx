@@ -66,16 +66,18 @@ export default function AboutPage() {
           className="text-2xl font-bold text-[#1A1A1A]"
           style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
         >
-          What Btopackage.sg is not
+          How Btopackage.sg works
         </h2>
-        <div className="mt-4 whitespace-pre-line">
+        <div className="mt-4 space-y-4">
           <p>
-            We are not a referral agency. We do not earn commissions when you contact a firm or
-            sign a contract — there are no hidden fees tied to your outcome.
-
-            Firms pay a flat monthly listing fee to appear on the platform. That fee covers the
-            verification process and keeps the directory running. You WhatsApp firms directly. We
-            never store your details or pass your details to anyone.
+            Btopackage.sg is free for homeowners to use. You WhatsApp firms directly — we never
+            collect, store, or sell your personal contact details.
+          </p>
+          <p>
+            If you confirm a renovation project with a Verified Partner listed on this site,
+            Btopackage.sg may earn a partner referral fee from that firm at no extra cost to you.
+            We list line-by-line inclusions, exclusions, and public 2026 market benchmarks side by
+            side so you can compare scopes transparently before you commit.
           </p>
         </div>
       </section>

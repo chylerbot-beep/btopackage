@@ -7,7 +7,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'HDB-Licensed Interior Design Firms Singapore | Btopackage.sg Directory',
   description:
-    'Browse all HDB-licensed interior design firms listed on Btopackage.sg. Compare Google ratings, verified licences, and 3-Room, 4-Room & 5-Room BTO packages. No referral fees.',
+    'Browse all HDB-licensed interior design firms listed on Btopackage.sg. Compare Google ratings, verified licences, and 3-Room, 4-Room & 5-Room BTO packages.',
   alternates: {
     canonical: 'https://www.btopackage.sg/directory',
   },
@@ -103,8 +103,8 @@ export default async function DirectoryPage() {
             Firm Directory
           </h1>
           <p className="mt-3 text-base" style={{ color: 'rgba(255,255,255,0.8)' }}>
-            {firms.length} HDB-licensed interior design firms. All listings are independently
-            verified — no referral fees, no hidden commissions.
+            {firms.length} HDB-licensed interior design firms. Every listing has a verified HDB
+            licence number and transparent line-by-line package scope.
           </p>
         </div>
       </section>
@@ -229,7 +229,7 @@ export default async function DirectoryPage() {
           </nav>
           <div className="flex flex-col gap-3 border-t border-[rgba(255,255,255,0.15)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
-              © 2026 Btopackage.sg · Independent directory · No referral fees
+              © 2026 Btopackage.sg · Independent Singapore BTO renovation directory
             </p>
           </div>
         </div>

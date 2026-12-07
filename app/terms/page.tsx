@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Terms of Use | Btopackage.sg',
   description:
-    'Terms of use for Btopackage.sg — an independent BTO renovation package directory. Covers listing accuracy, no-commission model, and user responsibilities.',
+    'Terms of use for Btopackage.sg — an independent BTO renovation package directory. Covers listing accuracy, partner referral disclosure, and user responsibilities.',
   alternates: {
     canonical: 'https://www.btopackage.sg/terms',
   },
@@ -53,13 +53,13 @@ export default function TermsPage() {
               className="text-lg font-bold text-[#1A1A1A]"
               style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
             >
-              2. No referral fees or commissions
+              2. How Btopackage.sg is funded
             </h2>
             <p className="mt-3">
-              Btopackage.sg does not earn referral fees, lead commissions, or any payment tied to
-              whether you sign a contract with a listed firm. Firms pay a flat monthly listing fee
-              to appear on the platform. This fee covers the verification process and directory
-              maintenance. Your renovation decision is entirely your own.
+              Btopackage.sg is free for homeowners to use. When you contact a Verified Partner
+              listed on the platform and confirm a renovation contract, Btopackage.sg may earn a
+              partner referral fee from that firm at no extra cost to you. Your renovation decision
+              is entirely your own.
             </p>
           </div>
 
@@ -224,7 +224,7 @@ export default function TermsPage() {
           </nav>
           <div className="flex flex-col gap-3 border-t border-[rgba(255,255,255,0.15)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
-              © 2026 Btopackage.sg · Independent directory · No referral fees
+              © 2026 Btopackage.sg · Independent Singapore BTO renovation directory
             </p>
           </div>
         </div>
