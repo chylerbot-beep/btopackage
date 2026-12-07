@@ -301,14 +301,21 @@ export default function PriceGuideClient() {
         ))}
       </div>
 
-      {/* Not on this list notice */}
+      {/* Real contract breakdowns banner */}
       <div className="mx-auto w-full max-w-2xl px-4 pb-6">
         <div className="rounded-2xl border border-[#E5E0D8] bg-white px-5 py-4">
-          <p className="text-sm leading-relaxed text-[#6B7280]">
-            <span className="font-medium text-[#1A1A1A]">Not on this list:</span> Electrical
-            works, hacking and demolition, and aircon are excluded - costs vary too much by scope
-            to give a reliable range. Aircon installation and servicing is also typically handled
-            by aircon specialists, not interior designers.
+          <p className="text-sm leading-relaxed text-[#4B5563]">
+            <span className="font-semibold text-[#1A1A1A]">Want to see real total bills?</span>{' '}
+            Inspect three anonymised late-2026 Singapore BTO contracts ($35,365 to $81,385) with
+            full trade-by-trade breakdowns and real VO gotchas in our{' '}
+            <Link href="/real-bto-costs" className="font-semibold text-[#1B4332] underline underline-offset-2">
+              Real BTO Cost Breakdowns ($35K–$81K) →
+            </Link>
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-[#4B5563]">
+            Note: Aircon supply/installation is typically handled by aircon specialists rather than
+            interior designers, and major structural hacking requires HDB approval and PE
+            endorsement where applicable.
           </p>
         </div>
       </div>

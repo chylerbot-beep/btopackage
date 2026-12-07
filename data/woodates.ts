@@ -8,6 +8,7 @@ export const WOODATES_ENTITY = {
     'Woodates Carpentry Pte. Ltd. (HDB licensed since 2018)',
   ],
   hdbLicenceNumber: 'HB-01-5551C',
+  generalBuilderLicence: 'General Builder Class 2 License',
   hdbLicensedSince: 2018,
   projectsCompleted: '300+',
   warrantyMonths: 24,
@@ -16,9 +17,9 @@ export const WOODATES_ENTITY = {
   whatsappNumber: '6589788101',
   heroImageUrl: 'https://i.imgur.com/r2k0yVP.png',
   factoryAndCrew:
-    'In-house carpentry factory (SILC Johor) plus full in-house carpenters, electricians, plumbers, painters, and ceiling crew.',
+    'In-house carpentry factory (SILC Johor) plus full in-house carpenters, electricians, plumbers, painters, and ceiling crew. Includes daily site photo updates shared via OneDrive.',
   materialsAndQuality:
-    'E0 low-formaldehyde plywood and glue, laminates up to $58/sheet (any Singapore brand), and complimentary 30-item HDB defect check.',
+    'E0 low-formaldehyde plywood and glue, AVIO/Blum soft-closing hinges and drawer runners, ABS edging, laminates up to $58/sheet (any Singapore brand), 3 complimentary drawers per 10ft kitchen bottom cabinet, Melmer/Aurastone/Lian Hin sintered stone options, and complimentary 30-item HDB defect check.',
   showrooms: [
     'Pioneer Centre — 1 Soon Lee St #02-64, Singapore 627605',
     'ARC 380 — 380 Jalan Besar, Singapore 209000',

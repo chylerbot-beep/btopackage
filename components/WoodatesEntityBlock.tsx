@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { WOODATES_ENTITY } from '@/data/woodates';
 
 export default function WoodatesEntityBlock() {
@@ -11,7 +12,7 @@ export default function WoodatesEntityBlock() {
           Verified Partner Profile: {WOODATES_ENTITY.brandName}
         </h2>
         <span className="rounded-full bg-[#1B4332] px-3 py-1 text-xs font-semibold text-white">
-          Verified Partner · HDB {WOODATES_ENTITY.hdbLicenceNumber}
+          Verified Partner · HDB {WOODATES_ENTITY.hdbLicenceNumber} · {WOODATES_ENTITY.generalBuilderLicence}
         </span>
       </div>
 
@@ -67,8 +68,11 @@ export default function WoodatesEntityBlock() {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p className="mt-2 text-xs text-[#6B7280]">
-          Typical final project totals with optional top-ups: {WOODATES_ENTITY.typicalFinalRangeWithAddOns}
+        <p className="mt-2 text-xs text-[#4B5563]">
+          Typical final project totals with optional top-ups: {WOODATES_ENTITY.typicalFinalRangeWithAddOns}{' '}
+          <Link href="/real-bto-costs" className="font-semibold text-[#1B4332] underline underline-offset-2">
+            Inspect 3 real 2026 contract breakdowns ($35K–$81K) →
+          </Link>
         </p>
       </div>
 

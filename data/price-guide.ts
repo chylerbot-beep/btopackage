@@ -87,6 +87,52 @@ export const priceCategories: PriceCategory[] = [
       { label: '5-Room BTO - walls, ceiling & sealer', low: 2100, high: 2800, unit: 'lump sum' },
     ],
   },
+  {
+    id: 'electrical',
+    title: 'Electrical Works (Per Point)',
+    unitNote: 'Based on verified 2026 Singapore BTO contract rate schedules. Final cost depends on total point count.',
+    items: [
+      { label: 'Supply new lighting point', low: 45, high: 55, unit: 'per point' },
+      { label: 'Install standard light fixture', low: 15, high: 20, unit: 'per fixture' },
+      { label: 'Install trimless downlight / pendant light', low: 50, high: 50, unit: 'per fixture' },
+      { label: 'Supply new LED & driver point', low: 50, high: 50, unit: 'per point' },
+      { label: 'Install LED strip light (carpentry / false ceiling, up to 5m)', low: 60, high: 100, unit: 'per run' },
+      { label: 'Supply new ceiling fan point / install fan', low: 55, high: 75, unit: 'per unit' },
+      { label: '13A single power point (supply & install)', low: 80, high: 90, unit: 'per point' },
+      { label: '13A double power point (supply & install)', low: 85, high: 85, unit: 'per point' },
+      { label: '20A hob / hood / oven power point', low: 120, high: 120, unit: 'per point' },
+      { label: 'CAT6E LAN data point', low: 150, high: 150, unit: 'per point' },
+      { label: 'Conceal electrical point in wall', low: 40, high: 40, unit: 'per point' },
+    ],
+  },
+  {
+    id: 'hacking-prelims-plumbing',
+    title: 'Hacking, Preliminaries & Plumbing Installation',
+    unitNote: 'Plumbing rates cover installation labour only; sanitary fittings and PUB Licensed Plumber fees are separate.',
+    items: [
+      { label: 'Floor protection works (renovation period)', low: 300, high: 400, unit: 'lump sum' },
+      { label: 'Debris disposal & haulage (2–3 trips)', low: 300, high: 400, unit: 'lump sum' },
+      { label: 'General post-works cleaning (non-deep clean)', low: 300, high: 400, unit: 'lump sum' },
+      { label: 'Hack service yard non-load-bearing wall + door/window', low: 450, high: 650, unit: 'lump sum', note: 'Make-good floor/ceiling ~$500; overhead yard beam/lintel ~$250 + PE endorsement ~$550 if needed.' },
+      { label: 'Install kitchen sink & tap (labour)', low: 150, high: 150, unit: 'per set' },
+      { label: 'Install storage water heater tank (labour)', low: 200, high: 200, unit: 'per unit' },
+      { label: 'Install 2× bathroom basins/taps or shower sets (labour)', low: 200, high: 200, unit: 'per 2 sets' },
+      { label: 'Install 2× standard toilet bowls / WCs (labour)', low: 300, high: 300, unit: 'per 2 sets' },
+    ],
+  },
+  {
+    id: 'custom-upgrades',
+    title: 'Popular Custom Carpentry & Glass Upgrades',
+    unitNote: 'Real late-2026 Singapore BTO add-on pricing from verified contracts.',
+    items: [
+      { label: 'Full-height shoe cabinet concealing HDB bomb shelter (5–8 ft)', low: 1500, high: 2640, unit: 'per unit' },
+      { label: 'Full-height DB box concealment cabinet (2.5–5 ft)', low: 875, high: 1650, unit: 'per unit' },
+      { label: 'Rounded carpentry corner top-up (half / full / curved storage)', low: 150, high: 300, unit: 'per corner' },
+      { label: 'Additional soft-closing drawer', low: 80, high: 80, unit: 'per drawer' },
+      { label: 'Slim-profile synchronised glass kitchen sliding door (3–6 panels)', low: 2850, high: 4800, unit: 'per set' },
+      { label: 'Bathroom half-height wall with recessed shower niche', low: 750, high: 1000, unit: 'per bathroom' },
+    ],
+  },
 ];
 
 export const sources = [

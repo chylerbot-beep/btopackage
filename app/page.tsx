@@ -275,12 +275,20 @@ export default async function Home() {
               fair market rate before you sign anything.
             </p>
           </div>
-          <Link
-            href="/price-guide"
-            className="mt-4 inline-block rounded-full border border-[#1B4332] px-5 py-2 text-sm font-medium text-[#1B4332] transition-colors hover:bg-[#1B4332] hover:text-white"
-          >
-            Check the Price Guide →
-          </Link>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              href="/price-guide"
+              className="inline-block rounded-full border border-[#1B4332] px-5 py-2 text-sm font-medium text-[#1B4332] transition-colors hover:bg-[#1B4332] hover:text-white"
+            >
+              Check the Price Guide →
+            </Link>
+            <Link
+              href="/real-bto-costs"
+              className="inline-block rounded-full bg-[#1B4332] px-5 py-2 text-sm font-medium !text-white transition-colors hover:bg-[#2D6A4F]"
+            >
+              See Real $35K–$81K BTO Contracts →
+            </Link>
+          </div>
         </div>
       </section>
 
