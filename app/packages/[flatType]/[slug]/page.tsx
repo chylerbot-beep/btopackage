@@ -735,6 +735,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
           <WhatsAppButton
             phoneNumber={firm.whatsapp_number}
             packageName={`${displayFlatType} BTO Package`}
+            packageSlug={pkg.slug ?? undefined}
             firmName={firm.name}
             price={Number(pkg.price_nett || 0)}
             flatType={pkg.flat_type}

@@ -1,5 +1,6 @@
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 import Navbar from '@/components/Navbar';
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -27,6 +28,7 @@ export default function RootLayout({
       className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable}`}
     >
       <body className="bg-background">
+        <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         <Navbar />
         {children}
       </body>

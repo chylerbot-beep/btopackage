@@ -1,11 +1,13 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { trackWhatsAppClick } from '@/lib/analytics';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 
 type WhatsAppButtonProps = {
   phoneNumber: string;
   packageName: string;
+  packageSlug?: string;
   firmName: string;
   price: number;
   flatType: string;
@@ -15,13 +17,10 @@ type WhatsAppButtonProps = {
   icon?: ReactNode;
 };
 
-type GtagWindow = Window & {
-  gtag?: (command: 'event', eventName: string, params: Record<string, unknown>) => void;
-};
-
 export default function WhatsAppButton({
   phoneNumber,
   packageName,
+  packageSlug,
   firmName,
   price,
   flatType,
@@ -40,14 +39,13 @@ export default function WhatsAppButton({
   });
 
   const handleClick = () => {
-    if (typeof window !== 'undefined' && typeof (window as GtagWindow).gtag === 'function') {
-      (window as GtagWindow).gtag?.('event', 'whatsapp_click', {
-        firm_name: firmName,
-        package_name: packageName,
-        price,
-        flat_type: flatType,
-      });
-    }
+    trackWhatsAppClick({
+      firmName,
+      packageName,
+      packageSlug,
+      price,
+      flatType,
+    });
   };
 
   return (

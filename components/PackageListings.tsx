@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import type { FlatType } from '@/lib/types';
+import { trackWhatsAppClick } from '@/lib/analytics';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 
 export type FirmRow = {
@@ -324,14 +325,13 @@ function VerifiedCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
-                if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-                  window.gtag('event', 'whatsapp_click', {
-                    firm_name: firm.name,
-                    package_slug: pkg.slug,
-                    price: pkg.price_nett,
-                    flat_type: pkg.flat_type,
-                  });
-                }
+                trackWhatsAppClick({
+                  firmName: firm.name ?? 'Unknown Firm',
+                  packageName: `${pkg.flat_type} BTO Package`,
+                  packageSlug: pkg.slug ?? undefined,
+                  price: pkg.price_nett,
+                  flatType: pkg.flat_type,
+                });
               }}
               className="flex items-center justify-center gap-2 rounded-[9px] px-[12px] py-[8px] text-[13px] font-semibold"
               style={{ background: '#fff', border: '1.5px solid #25D366', color: '#1A7A3C' }}
