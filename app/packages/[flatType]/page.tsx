@@ -183,28 +183,34 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             BTOPACKAGE.SG
           </p>
           <nav className="mb-5 flex flex-wrap gap-x-6 gap-y-3">
-            <Link href="/about" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              About
+            <Link href="/" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
+              Home
             </Link>
-            <Link href="/price-guide" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+            <Link href="/packages/3-room" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
+              3-Room Packages
+            </Link>
+            <Link href="/packages/4-room" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
+              4-Room Packages
+            </Link>
+            <Link href="/packages/5-room" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
+              5-Room Packages
+            </Link>
+            <Link href="/price-guide" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
               Price Guide
             </Link>
-            <Link href="/directory" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+            <Link href="/real-bto-costs" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
+              Real BTO Costs
+            </Link>
+            <Link href="/directory" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
               Directory
             </Link>
-            <Link href="/packages/3-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              3-Room
+            <Link href="/about" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
+              About
             </Link>
-            <Link href="/packages/4-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              4-Room
-            </Link>
-            <Link href="/packages/5-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              5-Room
-            </Link>
-            <Link href="/privacy" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+            <Link href="/privacy" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
               Privacy
             </Link>
-            <Link href="/terms" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+            <Link href="/terms" className="!text-[rgba(255,255,255,0.75)] hover:!text-white">
               Terms
             </Link>
           </nav>

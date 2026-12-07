@@ -13,7 +13,7 @@ import { WOODATES_ENTITY } from '@/data/woodates';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Real Singapore BTO Renovation Cost Breakdowns ($35K–$81K, 2026 & 2027) | Btopackage.sg',
+  title: 'Real BTO Renovation Costs Singapore (2026–27) | Btopackage.sg',
   description:
     'Inspect 3 real anonymised late-2026 Singapore BTO renovation contracts ($35,365 to $81,385), itemised electrical point rates, and real carpentry/hacking/glass add-on costs.',
   alternates: {
