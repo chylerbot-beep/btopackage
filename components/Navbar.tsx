@@ -4,7 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navLinks = [
+  { href: '/packages/3-room', label: '3-Room' },
+  { href: '/packages/4-room', label: '4-Room' },
+  { href: '/packages/5-room', label: '5-Room' },
   { href: '/price-guide', label: 'Price Guide' },
+  { href: '/directory', label: 'Directory' },
 ];
 
 export default function Navbar() {

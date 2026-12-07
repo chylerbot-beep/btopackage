@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { VERIFIED_WOODATES_PACKAGES } from '@/data/woodates';
 import { createPublicServerClient } from '@/lib/supabase/server';
 
 export const revalidate = 300;
@@ -18,7 +19,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .is('deleted_at', null)
     .not('slug', 'is', null);
 
-  const activePackages = packages ?? [];
+  const mergedByKey = new Map<string, { slug: string; flat_type: string; updated_at: string | null }>();
+  for (const p of VERIFIED_WOODATES_PACKAGES) {
+    mergedByKey.set(`${p.flat_type}::${p.slug}`, {
+      slug: p.slug,
+      flat_type: p.flat_type,
+      updated_at: p.updated_at,
+    });
+  }
+  for (const p of packages ?? []) {
+    if (!p.slug || !p.flat_type) continue;
+    mergedByKey.set(`${p.flat_type}::${p.slug}`, {
+      slug: p.slug,
+      flat_type: p.flat_type,
+      updated_at: p.updated_at ?? null,
+    });
+  }
+
+  const activePackages = Array.from(mergedByKey.values());
   const activeFlatTypes = new Set(activePackages.map((p) => p.flat_type));
 
   const categoryUrls: MetadataRoute.Sitemap = VALID_FLAT_TYPES.filter((ft) =>

@@ -115,7 +115,7 @@ function getWhatsAppHref(firm: FirmRow, pkg: PackageRow): string {
   });
 }
 
-function TrustChecklist({ firm }: { firm: FirmRow }) {
+function TrustChecklist({ firm, pkg }: { firm: FirmRow; pkg: PackageRow }) {
   const rows = [
     {
       label: 'HDB Licence',
@@ -131,9 +131,9 @@ function TrustChecklist({ firm }: { firm: FirmRow }) {
       checked: (firm.google_rating ?? 0) >= 4.5,
     },
     {
-      label: 'CaseTrust',
-      value: firm.casetrust_accredited ? 'Accredited' : 'Not accredited',
-      checked: !!firm.casetrust_accredited,
+      label: 'Warranty',
+      value: pkg.warranty_months ? `${pkg.warranty_months} months workmanship` : 'Confirm with firm',
+      checked: Boolean(pkg.warranty_months),
     },
   ];
 
@@ -193,28 +193,22 @@ function ScopeSection({ pkg }: { pkg: PackageRow }) {
 }
 
 function TrustPill({ firm }: { firm: FirmRow }) {
-  const metCount = [
-    firm.hdb_license_verified,
-    (firm.google_rating ?? 0) >= 4.5,
-    firm.casetrust_accredited,
-  ].filter(Boolean).length;
-
-  if (metCount === 3) {
+  if (firm.hdb_license_verified) {
     return (
       <span
         className="inline-block rounded-[20px] px-[9px] py-[2px] text-[12px] font-semibold"
-        style={{ border: '1.5px solid #16A34A', color: '#16A34A', background: 'rgba(22,163,74,0.10)' }}
+        style={{ border: '1.5px solid #16A34A', color: '#FFFFFF', background: 'rgba(22,163,74,0.85)' }}
       >
-        All criteria met
+        Verified Partner
       </span>
     );
   }
   return (
     <span
       className="inline-block rounded-[20px] px-[9px] py-[2px] text-[12px] font-medium"
-      style={{ border: '1.5px solid #D1D5DB', color: '#9CA3AF' }}
+      style={{ border: '1.5px solid #D1D5DB', color: '#E5E7EB' }}
     >
-      {metCount}/3 criteria met
+      HDB Listed
     </span>
   );
 }
@@ -227,7 +221,7 @@ function VerifiedCard({
   const firm = getFirm(pkg.id_firm);
   if (!firm || !pkg.slug) return null;
 
-  const allMet = [firm.hdb_license_verified, (firm.google_rating ?? 0) >= 4.5, firm.casetrust_accredited].filter(Boolean).length === 3;
+  const allMet = Boolean(firm.hdb_license_verified && (firm.google_rating ?? 0) >= 4.5);
   const heroImage = pkg.image_url ?? firm.project_images?.[0] ?? null;
   const waHref = getWhatsAppHref(firm, pkg);
   const [isViewButtonPressed, setIsViewButtonPressed] = useState(false);
@@ -280,12 +274,19 @@ function VerifiedCard({
 
       <div className="flex flex-1 flex-col gap-[7px] p-[11px]">
         {pkg.price_nett != null && (
-          <p
-            className="font-extrabold text-[#1B4332]"
-            style={{ fontSize: '24px', fontFamily: 'var(--font-bricolage-grotesque)' }}
-          >
-            {formatPrice(pkg.price_nett)}
-          </p>
+          <div>
+            <p
+              className="font-extrabold text-[#1B4332]"
+              style={{ fontSize: '24px', fontFamily: 'var(--font-bricolage-grotesque)' }}
+            >
+              {formatPrice(pkg.price_nett)} nett
+            </p>
+            {pkg.flat_type === '3-room' && pkg.slug === 'woodates-3-room-signature' && (
+              <p className="text-[12px] font-medium text-[#16A34A]">
+                $15,888 ex-flooring (OCS-IN option)
+              </p>
+            )}
+          </div>
         )}
 
         {firm.known_for && (
@@ -296,7 +297,7 @@ function VerifiedCard({
 
         <hr style={{ borderColor: '#F3EFE9', margin: '2px 0' }} />
 
-        <TrustChecklist firm={firm} />
+        <TrustChecklist firm={firm} pkg={pkg} />
 
         <div className="mt-1 flex flex-col gap-[5px]">
           <Link
@@ -396,12 +397,12 @@ export default function PackageListings({ packages, selectedFlatType }: PackageL
             </h2>
 
             <p className="mt-1 text-[13px]">
-              <span className="font-semibold text-[#374151]">Credibility criteria:</span>{' '}
+              <span className="font-semibold text-[#374151]">Verification criteria:</span>{' '}
               <span className="text-[#16A34A]">HDB licensed</span>
               {' · '}
               <span className="text-[#16A34A]">Google 4.5★ or above</span>
               {' · '}
-              <span className="text-[#16A34A]">CaseTrust accredited</span>
+              <span className="text-[#16A34A]">Line-by-line scope &amp; warranty verified</span>
             </p>
 
             <div className="mt-5 grid grid-cols-1 gap-4 lg:hidden">

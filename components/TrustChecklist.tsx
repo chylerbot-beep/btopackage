@@ -2,7 +2,7 @@ type TrustChecklistProps = {
   hdbLicenceNumber: string | null;
   googleRating: number | null;
   googleReviewCount: number | null;
-  caseTrustAccredited: boolean;
+  inHouseTeam?: boolean;
 };
 
 type RowProps = {
@@ -35,7 +35,7 @@ function ChecklistRow({ checked, text }: RowProps) {
     <div className="flex items-center gap-2">
       <ChecklistIcon checked={checked} />
       <span
-        className={checked ? 'text-sm text-[#1A1A1A] font-medium' : 'text-sm text-[#D1D5DB] font-normal'}
+        className={checked ? 'text-sm text-[#1A1A1A] font-medium' : 'text-sm text-[#6B7280] font-normal'}
       >
         {text}
       </span>
@@ -47,7 +47,7 @@ export default function TrustChecklist({
   hdbLicenceNumber,
   googleRating,
   googleReviewCount,
-  caseTrustAccredited,
+  inHouseTeam = true,
 }: TrustChecklistProps) {
   const hdbChecked = Boolean(hdbLicenceNumber);
   const googleChecked = typeof googleRating === 'number' && googleRating >= 4.5;
@@ -65,7 +65,10 @@ export default function TrustChecklist({
         checked={googleChecked}
         text={`Google ${googleRatingText}★ · ${googleReviewText} reviews`}
       />
-      <ChecklistRow checked={caseTrustAccredited} text="CaseTrust Accredited" />
+      <ChecklistRow
+        checked={inHouseTeam}
+        text="In-House Carpentry Factory & Renovation Crew"
+      />
     </div>
   );
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import ComparisonTable from '@/components/ComparisonTable';
 import PriceContextBar from '@/components/PriceContextBar';
 import PackageListings, { type PackageRow } from '@/components/PackageListings';
+import { mergeWithVerifiedPackages } from '@/data/woodates';
 import { MARKET_PRICE_INDEX } from '@/lib/priceIndex';
 import { createPublicServerClient } from '@/lib/supabase/server';
 import type { FlatType } from '@/lib/types';
@@ -16,6 +18,10 @@ type CategoryPageProps = {
 };
 
 export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return VALID_FLAT_TYPES.map((flatType) => ({ flatType }));
+}
 
 const toDisplayFlatType = (flatType: FlatType) => {
   const [count, room] = flatType.split('-');
@@ -76,7 +82,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     .is('deleted_at', null)
     .order('price_nett', { ascending: true }); // Or featured_position if preferred
 
-  const packages = (data ?? []) as PackageRow[];
+  const dbPackages = (data ?? []) as PackageRow[];
+  const packages = mergeWithVerifiedPackages(dbPackages, flatType);
   const displayFlatType = toDisplayFlatType(flatType);
 
   const breadcrumbSchema = {
@@ -120,9 +127,31 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           {displayFlatType} BTO Renovation Packages in Singapore
         </h1>
 
-        <p className="mb-8 text-sm text-[#6B7280]">
-          Verified packages · Inclusions listed · HDB licence numbers checked
+        <p className="mb-4 text-sm text-[#6B7280]">
+          Verified partner packages + 2026 Singapore public benchmarks · Line-by-line scope inclusions &amp; OCS-IN options · HDB licence numbers checked
         </p>
+
+        <div className="mb-6 flex flex-wrap gap-2 text-xs">
+          {VALID_FLAT_TYPES.map((ft) => (
+            <Link
+              key={ft}
+              href={`/packages/${ft}`}
+              className={`rounded-full px-3 py-1.5 font-semibold transition-colors ${
+                ft === flatType
+                  ? 'bg-[#1B4332] text-white'
+                  : 'border border-[#E5E0D8] bg-white text-[#1B4332] hover:bg-[#F0F7F4]'
+              }`}
+            >
+              {toDisplayFlatType(ft)} BTO Packages
+            </Link>
+          ))}
+          <Link
+            href="/price-guide"
+            className="rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 font-semibold text-[#1B4332] hover:bg-[#F0F7F4]"
+          >
+            2026 Market Price Guide →
+          </Link>
+        </div>
 
         {packages.length === 0 ? (
           <section className="rounded-xl border border-[#E5E0D8] bg-white p-8 text-center">
@@ -143,6 +172,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         )}
       </main>
 
+      <ComparisonTable flatType={flatType} />
+
       <footer className="bg-[#1B4332] px-4 py-10 text-sm">
         <div className="mx-auto w-full max-w-3xl">
           <p
@@ -160,6 +191,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </Link>
             <Link href="/directory" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Directory
+            </Link>
+            <Link href="/packages/3-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              3-Room
+            </Link>
+            <Link href="/packages/4-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              4-Room
+            </Link>
+            <Link href="/packages/5-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              5-Room
             </Link>
             <Link href="/privacy" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Privacy

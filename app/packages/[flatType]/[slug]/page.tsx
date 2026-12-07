@@ -1,14 +1,26 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import ComparisonTable from '@/components/ComparisonTable';
 import PackageHeroImage from '@/components/PackageHeroImage';
 import PriceContextBar from '@/components/PriceContextBar';
 import TrustChecklist from '@/components/TrustChecklist';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import WoodatesEntityBlock from '@/components/WoodatesEntityBlock';
+import { getVerifiedPackageDetail, VERIFIED_WOODATES_PACKAGES } from '@/data/woodates';
 import { createPublicServerClient } from '@/lib/supabase/server';
 
 const VALID_FLAT_TYPES = ['3-room', '4-room', '5-room'] as const;
 type FlatType = (typeof VALID_FLAT_TYPES)[number];
+
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return VERIFIED_WOODATES_PACKAGES.map((pkg) => ({
+    flatType: pkg.flat_type,
+    slug: pkg.slug,
+  }));
+}
 
 type PackagePageProps = {
   params: {
@@ -118,7 +130,11 @@ async function fetchPackage(flatType: string, slug: string) {
     .is('deleted_at', null)
     .maybeSingle();
 
-  return pkg as (typeof pkg & PackageDescriptionFields) | null;
+  if (pkg) {
+    return pkg as (typeof pkg & PackageDescriptionFields);
+  }
+
+  return getVerifiedPackageDetail(flatType, slug);
 }
 
 function getFirm(pkg: Awaited<ReturnType<typeof fetchPackage>>) {
@@ -442,19 +458,46 @@ export default async function PackagePage({ params }: PackagePageProps) {
       </section>
 
       <section className="mx-4 mt-4 rounded-xl border border-[#E5E0D8] bg-white p-5">
-        <p className="font-[family-name:var(--font-bricolage-grotesque)] text-4xl font-bold text-[#1B4332]">
-          ${priceLabel}
-        </p>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
-          {displayFlatType} BTO Package
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span className="inline-block rounded-full bg-[#1B4332] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              Verified Partner
+            </span>
+            <p className="mt-2 font-[family-name:var(--font-bricolage-grotesque)] text-4xl font-bold text-[#1B4332]">
+              ${priceLabel} nett
+            </p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
+              {displayFlatType} BTO Package
+            </p>
+            {flatType === '3-room' && params.slug === 'woodates-3-room-signature' && (
+              <p className="mt-1 text-sm font-semibold text-[#16A34A]">
+                $15,888 ex-flooring option available for OCS-IN flats
+              </p>
+            )}
+          </div>
+          {firm.whatsapp_number ? (
+            <WhatsAppButton
+              phoneNumber={firm.whatsapp_number}
+              packageName={`${displayFlatType} BTO Package`}
+              packageSlug={pkg.slug ?? undefined}
+              firmName={firm.name}
+              price={Number(pkg.price_nett || 0)}
+              flatType={pkg.flat_type}
+              customMessage={firm.whatsapp_message ?? undefined}
+              showDisclaimer={false}
+            />
+          ) : null}
+        </div>
 
         <TrustRow checked={Boolean(firm.hdb_license_verified)} text={`HDB Licence ${firm.hdb_license_number ?? '-'}`} />
         <TrustRow
           checked={typeof firm.google_rating === 'number' && firm.google_rating >= 4.5}
           text={`Google ${typeof firm.google_rating === 'number' ? firm.google_rating.toFixed(1) : '-'}★ · ${typeof firm.google_review_count === 'number' ? firm.google_review_count.toLocaleString() : '-'} reviews`}
         />
-        <TrustRow checked={Boolean(firm.casetrust_accredited)} text="CaseTrust Accredited" />
+        <TrustRow
+          checked={Boolean(pkg.warranty_months)}
+          text={`${pkg.warranty_months ?? 24}-Month Workmanship Warranty · In-House Crew`}
+        />
       </section>
 
       <div className="mt-6 mb-0">
@@ -716,13 +759,27 @@ export default async function PackagePage({ params }: PackagePageProps) {
           hdbLicenceNumber={firm.hdb_license_number}
           googleRating={firm.google_rating}
           googleReviewCount={firm.google_review_count}
-          caseTrustAccredited={Boolean(firm.casetrust_accredited)}
+          inHouseTeam={Boolean(firm.in_house_team ?? true)}
         />
 
-        <Link href={`/packages/${flatType}`} className="mt-4 inline-block text-sm font-medium text-[#1B4332]">
-          View all packages from {firm.name} →
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm font-medium text-[#1B4332]">
+          <Link href="/packages/3-room/woodates-3-room-signature" className="hover:underline">
+            3-Room ($23,888) →
+          </Link>
+          <Link href="/packages/4-room/woodates-4-room-signature" className="hover:underline">
+            4-Room ($32,888) →
+          </Link>
+          <Link href="/packages/5-room/woodates-5-room-signature" className="hover:underline">
+            5-Room ($35,888) →
+          </Link>
+        </div>
       </section>
+
+      {firm.name?.toLowerCase().includes('woodates') && <WoodatesEntityBlock />}
+
+      <div className="mt-6 pb-20 md:pb-6">
+        <ComparisonTable flatType={flatType} />
+      </div>
 
       {firm.whatsapp_number ? (
         <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center gap-3 border-t border-gray-200 bg-white p-3 md:hidden">

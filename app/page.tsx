@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ComparisonTable from '@/components/ComparisonTable';
 import HomeClient from '@/components/HomeClient';
 import { type FirmRow, type PackageRow } from '@/components/PackageListings';
+import { mergeWithVerifiedPackages } from '@/data/woodates';
 import { createPublicServerClient } from '@/lib/supabase/server';
 
 export const revalidate = 300;
@@ -44,18 +46,21 @@ export default async function Home() {
     .is('deleted_at', null)
     .order('featured_position', { ascending: true, nullsFirst: false });
 
-  const packages = (data ?? []) as PackageRow[];
-  const seenFirmIds = new Set<string>();
-  const verifiedFirmEntries = packages
+  const dbPackages = (data ?? []) as PackageRow[];
+  const packages = mergeWithVerifiedPackages(dbPackages);
+  const seenPackageUrls = new Set<string>();
+  const verifiedPackageEntries = packages
     .reduce<Array<{ firm: FirmRow; pkg: PackageRow }>>((entries, pkg) => {
       const firm = getFirm(pkg.id_firm);
-      if (!firm?.id || !firm.hdb_license_verified || !pkg.slug?.trim()) return entries;
-      if (seenFirmIds.has(firm.id)) return entries;
-      seenFirmIds.add(firm.id);
+      const slug = pkg.slug?.trim();
+      if (!firm?.id || !firm.hdb_license_verified || !slug) return entries;
+      const key = `${pkg.flat_type}/${slug}`;
+      if (seenPackageUrls.has(key)) return entries;
+      seenPackageUrls.add(key);
       entries.push({ firm, pkg });
       return entries;
     }, [])
-    .slice(0, 10);
+    .slice(0, 12);
 
   return (
     <main>
@@ -78,8 +83,8 @@ export default async function Home() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'ItemList',
-            name: 'Verified BTO Renovation Firms Singapore',
-            itemListElement: verifiedFirmEntries.reduce<Array<{
+            name: 'Verified BTO Renovation Packages Singapore',
+            itemListElement: verifiedPackageEntries.reduce<Array<{
               '@type': 'ListItem';
               position: number;
               name: string;
@@ -93,7 +98,7 @@ export default async function Home() {
               items.push({
                 '@type': 'ListItem',
                 position: items.length + 1,
-                name: firmName,
+                name: `${firmName} (${pkg.flat_type} BTO)`,
                 url: `https://www.btopackage.sg/packages/${pkg.flat_type}/${pkgSlug}`,
               });
 
@@ -127,15 +132,16 @@ export default async function Home() {
           </h1>
 
           <p className="mt-3 max-w-[560px] text-base" style={{ color: 'rgba(255,255,255,0.82)' }}>
-            Discover hidden gem ID firms - HDB Licensed, CaseTrust Accredited, Solid Google Ratings. Check what&apos;s included or not in each BTO package
-            before you Whatsapp.
+            Compare transparent 3-Room, 4-Room &amp; 5-Room BTO packages from HDB-licensed interior design firms with solid Google ratings. Check exact inclusions, exclusions, and OCS-IN options before you WhatsApp.
           </p>
         </div>
       </section>
 
       <HomeClient packages={packages} />
 
-      <section className="bg-white px-4 py-10">
+      <ComparisonTable />
+
+      <section className="bg-[#F9F7F4] px-4 py-10">
         <div className="mx-auto w-full max-w-3xl">
           <h2
             className="text-2xl font-bold text-[#1A1A1A]"
@@ -144,24 +150,60 @@ export default async function Home() {
             How much does a BTO renovation cost in Singapore (2026)?
           </h2>
           <p className="mt-4 text-sm text-[#374151]">
-            Based on MoneySmart&apos;s
-            2026 HDB Renovation Cost Guide, here is what a full BTO renovation typically costs
-            excluding furniture and furnishings:
+            Based on Qanvast (Feb 2026, 341 BTO projects) and MoneySmart&apos;s 2026 HDB Renovation Cost Guide, here is what a full custom BTO renovation typically costs excluding loose furniture and appliances — alongside Woodates&apos; fixed nett packages:
           </p>
 
-          <div className="mt-4">
-            <div className="flex items-center justify-between border-b border-[#E5E0D8] py-3 text-sm">
-              <span className="font-semibold text-[#1A1A1A]">3-Room BTO</span>
-              <span className="font-semibold text-[#1A1A1A]">$36,100 – $43,700</span>
-            </div>
-            <div className="flex items-center justify-between border-b border-[#E5E0D8] py-3 text-sm">
-              <span className="font-semibold text-[#1A1A1A]">4-Room BTO</span>
-              <span className="font-semibold text-[#1A1A1A]">$51,000 – $61,800</span>
-            </div>
-            <div className="flex items-center justify-between border-b border-[#E5E0D8] py-3 text-sm">
-              <span className="font-semibold text-[#1A1A1A]">5-Room BTO</span>
-              <span className="font-semibold text-[#1A1A1A]">$67,000 – $82,400</span>
-            </div>
+          <div className="mt-4 overflow-x-auto rounded-xl border border-[#E5E0D8] bg-white">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead className="bg-[#1B4332] text-white">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Flat Type</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">2026 Market Average</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Woodates Verified Nett Package</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E0D8]">
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[#1A1A1A]">
+                    <Link href="/packages/3-room" className="text-[#1B4332] underline underline-offset-2">
+                      3-Room BTO
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3 text-[#374151]">$36,100 – $52,500</td>
+                  <td className="px-4 py-3 font-semibold text-[#1B4332]">
+                    <Link href="/packages/3-room/woodates-3-room-signature" className="underline underline-offset-2">
+                      $23,888 nett ($15,888 ex-flooring)
+                    </Link>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[#1A1A1A]">
+                    <Link href="/packages/4-room" className="text-[#1B4332] underline underline-offset-2">
+                      4-Room BTO
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3 text-[#374151]">$50,000 – $61,800</td>
+                  <td className="px-4 py-3 font-semibold text-[#1B4332]">
+                    <Link href="/packages/4-room/woodates-4-room-signature" className="underline underline-offset-2">
+                      $32,888 nett (Flagship)
+                    </Link>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[#1A1A1A]">
+                    <Link href="/packages/5-room" className="text-[#1B4332] underline underline-offset-2">
+                      5-Room BTO
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3 text-[#374151]">$60,600 – $82,400</td>
+                  <td className="px-4 py-3 font-semibold text-[#1B4332]">
+                    <Link href="/packages/5-room/woodates-5-room-signature" className="underline underline-offset-2">
+                      $35,888 nett
+                    </Link>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
         </div>
@@ -262,8 +304,8 @@ export default async function Home() {
                 body: 'When work is subcontracted, things get messy if something goes wrong. We prioritise firms that use their own full-time workers instead of subcontracting.',
               },
               {
-                title: 'CaseTrust accredited',
-                body: 'If the firm goes bankrupt before your reno is done, your deposit is 100% protected and guaranteed. CaseTrust firms are required to hold customer deposits in a protected escrow account. We flag which firms carry this accreditation.',
+                title: 'Transparent workmanship warranty & milestone schedule',
+                body: 'Every verified partner listing states exact workmanship warranty duration, optional top-up exclusions, and milestone payment stages upfront so homeowners know what is covered before signing.',
               },
               {
                 title: 'Solid Google rating',
@@ -317,8 +359,14 @@ export default async function Home() {
             <Link href="/directory" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Directory
             </Link>
+            <Link href="/packages/3-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              3-Room Packages
+            </Link>
             <Link href="/packages/4-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               4-Room Packages
+            </Link>
+            <Link href="/packages/5-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              5-Room Packages
             </Link>
             <Link href="/privacy" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Privacy

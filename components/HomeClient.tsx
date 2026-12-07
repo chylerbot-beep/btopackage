@@ -46,7 +46,20 @@ export default function HomeClient({ packages }: HomeClientProps) {
             ))}
           </div>
 
-          <div className="mt-6 text-center">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span className="text-[rgba(255,255,255,0.65)]">Full flat-type guides:</span>
+            {FLAT_TYPE_OPTIONS.map((opt) => (
+              <Link
+                key={opt.value}
+                href={`/packages/${opt.value}`}
+                className="rounded-full border border-[rgba(255,255,255,0.3)] px-3 py-1 font-medium text-white transition-colors hover:border-white hover:bg-[rgba(255,255,255,0.1)]"
+              >
+                {opt.label} BTO Packages →
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-5 text-center">
             <p className="mb-3 text-sm text-[rgba(255,255,255,0.6)]">
               Not sure what a fair price looks like?
             </p>

@@ -93,9 +93,9 @@ export default function TermsPage() {
             </h2>
             <p className="mt-3">
               We verify HDB licence numbers against the public HDB Licensed Renovation Contractors
-              registry and CaseTrust accreditation against the CASE registry at the time of listing.
-              Licences and accreditations can lapse, be suspended, or be revoked after a firm's
-              listing is published. Always verify the current status of a firm's licence directly
+              registry at the time of listing.
+              Licences can lapse, be suspended, or be revoked after a firm&apos;s
+              listing is published. Always verify the current status of a firm&apos;s licence directly
               with HDB before engaging their services.
             </p>
           </div>

@@ -7,7 +7,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'HDB-Licensed Interior Design Firms Singapore | Btopackage.sg Directory',
   description:
-    'Browse all HDB-licensed interior design firms listed on Btopackage.sg. Filter by CaseTrust accreditation, Google rating, and flat type. No referral fees.',
+    'Browse all HDB-licensed interior design firms listed on Btopackage.sg. Compare Google ratings, verified licences, and 3-Room, 4-Room & 5-Room BTO packages. No referral fees.',
   alternates: {
     canonical: 'https://www.btopackage.sg/directory',
   },
@@ -149,11 +149,6 @@ export default async function DirectoryPage() {
                             />
                           </svg>
                           HDB Licensed
-                        </span>
-                      )}
-                      {firm.casetrust_accredited && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFBEB] px-2 py-0.5 text-xs font-medium text-[#D97706]">
-                          CaseTrust
                         </span>
                       )}
                       {firm.google_rating != null && (

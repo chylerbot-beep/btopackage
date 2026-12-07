@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.btopackage.sg'),
-  title: 'Verified BTO Renovation Packages Singapore | Btopackage.sg',
+  title: 'Verified BTO Renovation Packages Singapore (2026) | Btopackage.sg',
   description:
-    'Compare verified BTO renovation packages. Check whats included, HDB licence, CaseTrust accreditation, Google ratings before you Whatsapp',
+    'Compare 2026 3-Room, 4-Room & 5-Room BTO renovation packages in Singapore. Check exact inclusions, HDB licence numbers, warranties, and OCS-IN options before you WhatsApp.',
   openGraph: {
-    title: 'Verified BTO Renovation Packages Singapore | Btopackage.sg',
+    title: 'Verified BTO Renovation Packages Singapore (2026) | Btopackage.sg',
     description:
-      'Compare verified BTO renovation packages. Check for full inclusions, HDB licence, CaseTrust accreditation, and real Google ratings before you WhatsApp.',
+      'Compare 2026 3-Room, 4-Room & 5-Room BTO renovation packages in Singapore with transparent inclusions, HDB licence verification, and apples-to-apples scope tables.',
     url: 'https://www.btopackage.sg/',
     siteName: 'Btopackage.sg',
     type: 'website',

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import ComparisonTable from '@/components/ComparisonTable';
 import { priceCategories, sources, type PriceCategory } from '@/data/price-guide';
 
 function fmt(n: number): string {
@@ -41,34 +42,56 @@ function AccordionSection({ category }: { category: PriceCategory }) {
         style={{ maxHeight: open ? '2000px' : '0px' }}
         aria-hidden={!open}
       >
-        <div className="px-5 pb-1">
+        <div className="px-5 pb-4">
           {category.unitNote && (
             <p className="border-b border-[#F3EFE8] py-2 text-xs text-[#9CA3AF]">
               {category.unitNote}
             </p>
           )}
-          {category.items.map((item) => (
-            <div
-              key={item.label}
-              className="flex items-start justify-between gap-4 border-b border-[#F3EFE8] py-3 last:border-0"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="text-sm text-[#1A1A1A]">{item.label}</p>
-                {item.note && (
-                  <p className="mt-0.5 text-xs text-[#9CA3AF]">{item.note}</p>
-                )}
-              </div>
-              <div className="shrink-0 text-right">
-                <p
-                  className="text-sm font-bold text-[#1B4332]"
-                  style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
-                >
-                  {fmt(item.low)} - {fmt(item.high)}
-                </p>
-                <p className="text-xs text-[#9CA3AF]">{item.unit}</p>
-              </div>
-            </div>
-          ))}
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E5E0D8] text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
+                  <th scope="col" className="py-2 pr-3">Scope Item</th>
+                  <th scope="col" className="py-2 px-2 text-right">2026 Market Rate</th>
+                  <th scope="col" className="py-2 pl-2 text-right">Unit</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F3EFE8]">
+                {category.items.map((item) => (
+                  <tr key={item.label}>
+                    <td className="py-3 pr-3 align-top text-[#1A1A1A]">
+                      <p className="font-medium">{item.label}</p>
+                      {item.note && (
+                        <p className="mt-0.5 text-xs text-[#6B7280]">{item.note}</p>
+                      )}
+                    </td>
+                    <td
+                      className="whitespace-nowrap py-3 px-2 text-right align-top font-bold text-[#1B4332]"
+                      style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
+                    >
+                      {fmt(item.low)} – {fmt(item.high)}
+                    </td>
+                    <td className="whitespace-nowrap py-3 pl-2 text-right align-top text-xs text-[#6B7280]">
+                      {item.unit}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-3 border-t border-[#F3EFE8] pt-3 text-xs">
+            <span className="text-[#6B7280]">Compare bundled packages:</span>
+            <Link href="/packages/3-room" className="font-semibold text-[#1B4332] hover:underline">
+              3-Room BTO →
+            </Link>
+            <Link href="/packages/4-room" className="font-semibold text-[#1B4332] hover:underline">
+              4-Room BTO →
+            </Link>
+            <Link href="/packages/5-room" className="font-semibold text-[#1B4332] hover:underline">
+              5-Room BTO →
+            </Link>
+          </div>
         </div>
       </div>
     </div>
@@ -101,7 +124,7 @@ const faqs: FaqItem[] = [
 ];
 
 function FaqAccordion({ faq }: { faq: FaqItem }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white">
@@ -173,12 +196,26 @@ export default function PriceGuideClient() {
               See what&apos;s included - and what&apos;s not - before you WhatsApp.
             </p>
           </div>
-          <Link
-            href="/"
-            className="w-full rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#1B4332] hover:bg-[#F9F7F4] transition-colors"
-          >
-            View BTO Packages →
-          </Link>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <Link
+              href="/packages/3-room"
+              className="rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#1B4332] hover:bg-[#F9F7F4] transition-colors"
+            >
+              3-Room ($23,888) →
+            </Link>
+            <Link
+              href="/packages/4-room"
+              className="rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#1B4332] hover:bg-[#F9F7F4] transition-colors"
+            >
+              4-Room ($32,888) →
+            </Link>
+            <Link
+              href="/packages/5-room"
+              className="rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#1B4332] hover:bg-[#F9F7F4] transition-colors"
+            >
+              5-Room ($35,888) →
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -200,6 +237,9 @@ export default function PriceGuideClient() {
           </p>
         </div>
       </div>
+
+      {/* Full-width apples-to-apples benchmark comparison */}
+      <ComparisonTable />
 
       {/* FAQ */}
       <div className="mx-auto w-full max-w-2xl px-4 pb-6">
@@ -255,8 +295,14 @@ export default function PriceGuideClient() {
             <Link href="/directory" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Directory
             </Link>
+            <Link href="/packages/3-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              3-Room Packages
+            </Link>
             <Link href="/packages/4-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               4-Room Packages
+            </Link>
+            <Link href="/packages/5-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              5-Room Packages
             </Link>
             <Link href="/privacy" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Privacy
