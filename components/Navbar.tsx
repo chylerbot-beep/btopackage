@@ -12,6 +12,14 @@ const navLinks = [
   { href: '/real-bto-costs', label: 'Real Costs' },
 ];
 
+const mobileGuideLinks = [
+  { href: '/ocs-guide', label: 'OCS-In vs Out' },
+  { href: '/bto-defect-check', label: 'Defect Checklist' },
+  { href: '/electrical-cost', label: 'Electrical Cost' },
+  { href: '/bto-renovation-timeline', label: 'Reno Timeline' },
+  { href: '/directory', label: 'HDB Directory' },
+];
+
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -109,6 +117,28 @@ export default function Navbar() {
                     isActive
                       ? 'bg-[#1B4332] !text-white'
                       : 'border border-[#E5E0D8] bg-[#F9F7F4] text-[#1B4332] hover:border-[#1B4332]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+          <p className="mb-2 mt-3 text-[11px] font-semibold uppercase tracking-wide text-[#6B7280]">
+            BTO Planning Guides
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {mobileGuideLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#1B4332] !text-white'
+                      : 'border border-[#E5E0D8] bg-white text-[#1B4332] hover:border-[#1B4332]'
                   }`}
                 >
                   {link.label}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ComparisonTable from '@/components/ComparisonTable';
+import GuideFooter from '@/components/GuideFooter';
 import HomeClient from '@/components/HomeClient';
 import { type FirmRow, type PackageRow } from '@/components/PackageListings';
 import { mergeWithVerifiedPackages } from '@/data/woodates';
@@ -349,47 +350,54 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="bg-[#1B4332] px-4 py-10 text-sm">
+      <section className="bg-[#F9F7F4] px-4 py-10">
         <div className="mx-auto w-full max-w-3xl">
-          <p
-            className="mb-5 text-base font-bold text-white"
+          <h2
+            className="text-xl font-bold text-[#1A1A1A]"
             style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
           >
-            BTOPACKAGE.SG
+            Singapore BTO Renovation Planning Guides (2026–2027)
+          </h2>
+          <p className="mt-2 text-sm text-[#4B5563]">
+            Data-backed guides covering every major decision from key collection to handover:
           </p>
-          <nav className="mb-5 flex flex-wrap gap-x-6 gap-y-3">
-            <Link href="/about" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              About
-            </Link>
-            <Link href="/price-guide" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              Price Guide
-            </Link>
-            <Link href="/directory" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              Directory
-            </Link>
-            <Link href="/packages/3-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              3-Room Packages
-            </Link>
-            <Link href="/packages/4-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              4-Room Packages
-            </Link>
-            <Link href="/packages/5-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              5-Room Packages
-            </Link>
-            <Link href="/privacy" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              Privacy
-            </Link>
-            <Link href="/terms" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              Terms
-            </Link>
-          </nav>
-          <div className="flex flex-col gap-3 border-t border-[rgba(255,255,255,0.15)] pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-[rgba(255,255,255,0.5)]">
-              © 2026 Btopackage.sg · Independent Singapore BTO renovation directory
-            </p>
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[
+              {
+                href: '/ocs-guide',
+                title: 'HDB OCS-In vs OCS-Out Cost Guide',
+                desc: 'Compare HDB OCS ($5K–$13K+) vs open-market flooring, screeding & door rates.',
+              },
+              {
+                href: '/bto-defect-check',
+                title: '30-Item BTO Defect Check Checklist',
+                desc: 'DIY room-by-room key-collection checklist + free CSV before HDB BSC submission.',
+              },
+              {
+                href: '/electrical-cost',
+                title: 'BTO Electrical Cost & Point Planner',
+                desc: '3R/4R/5R electrical budgets ($2.2K–$6.2K+) and 16 verified 2026–27 per-point rates.',
+              },
+              {
+                href: '/bto-renovation-timeline',
+                title: 'BTO Renovation Timeline & Permit Rules',
+                desc: '8–12 week schedule, HDB noisy-work hours, 3-month permit rules & 5-stage milestones.',
+              },
+            ].map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="rounded-xl border border-[#E5E0D8] bg-white p-4 transition-shadow hover:border-[#1B4332] hover:shadow-sm"
+              >
+                <p className="text-sm font-bold text-[#1B4332]">{guide.title} →</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">{guide.desc}</p>
+              </Link>
+            ))}
           </div>
         </div>
-      </footer>
+      </section>
+
+      <GuideFooter />
     </main>
   );
 }

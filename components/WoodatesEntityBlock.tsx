@@ -44,7 +44,7 @@ export default function WoodatesEntityBlock() {
 
         <div className="rounded-lg bg-[#F9F7F4] p-3">
           <dt className="text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
-            Materials &amp; Defect Check
+            Materials &amp; Hardware Specs
           </dt>
           <dd className="mt-1 text-[#1A1A1A]">{WOODATES_ENTITY.materialsAndQuality}</dd>
         </div>

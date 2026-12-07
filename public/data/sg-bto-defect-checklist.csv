@@ -1,0 +1,31 @@
+item_no,zone,check_item,what_to_inspect,tool_needed,priority
+1,Main Entrance & Doors,Main door & metal gate alignment,Check smooth swinging/closing without scraping floor or frame; test locks/peephole/door closer,Visual + keys,High
+2,Main Entrance & Doors,Door frame gaps & paintwork,Inspect timber frames for cracks dents uneven gaps or missing sealant around perimeter,Torchlight + masking tape,Medium
+3,Main Entrance & Doors,Internal bedroom & toilet doors (OCS-In),Check hinges latches stoppers warped panels and gap clearance above flooring,Visual + spirit level,High
+4,Living & Bedrooms — Flooring,Hollow floor tiles (OCS-In),Tap every tile corner and centre with a tapping rod; mark hollow-sounding tiles with tape,Metal tapping rod + tape,Critical
+5,Living & Bedrooms — Flooring,Tile lippage & cracked edges,Run fingers/card across grout joints for raised uneven edges chipped corners or missing grout,Spirit level + torchlight,High
+6,Living & Bedrooms — Flooring,Floor levelness & concrete slab (OCS-Out),Check bare slab for deep cracks major slopes or uneven depressions before screeding,Long spirit level / marble,High
+7,Living & Bedrooms — Flooring,Skirting gaps & vinyl seams (OCS-In),Check bedroom vinyl strips for lifting edges gaps at skirting or spongy soft spots underfoot,Visual + foot pressure,Medium
+8,Walls & Ceilings,Hairline wall cracks & plastering,Shine torchlight obliquely along walls to spot uneven skim coat hollows or diagonal cracks,Torchlight + tape,High
+9,Walls & Ceilings,Wall plumbness & 90-degree corners,Check corners where wardrobes and kitchen cabinets sit using a set square or spirit level,Spirit level / L-square,High
+10,Walls & Ceilings,Ceiling water stains & spalling,Inspect ceiling corners especially below upper-floor bathrooms and service yard for damp marks,Torchlight,Critical
+11,Walls & Ceilings,DB box & bomb shelter door,Ensure DB box opens freely; test bomb shelter ventilation sleeves blast door seal and handle,Visual + hand test,High
+12,Windows & Service Yard,Window casement/sliding alignment,Open and close every window fully; check friction stays handles rivets and rubber gaskets,Hand test + visual,Critical
+13,Windows & Service Yard,Window glass scratches & cracks,Inspect all glass panes in daylight for scratches chips or defective sealant beads,Daylight + masking tape,Medium
+14,Windows & Service Yard,Window waterproofing & sill slope,Check exterior window sills for gaps in silicone and ensure water drains outward not inward,Torchlight + water bottle,Critical
+15,Windows & Service Yard,Service yard grille/parapet & floor trap,Pour water on service yard floor to verify drainage slope toward floor trap without ponding,Bucket / water bottle,High
+16,Kitchen,Kitchen wall & floor tiles,Tap all kitchen floor and wall tiles for hollow spots cracks or uneven grout lines,Metal tapping rod,Critical
+17,Kitchen,Kitchen water inlet & waste pipe,Turn on water supply check bib tap pressure stopcock and inspect exposed pipes for drips,Water + dry tissue,Critical
+18,Kitchen,Gas pipe & hood/hob area,Check town gas pipe bracket integrity and wall finish around planned cooking zone,Visual,Medium
+19,Kitchen,Kitchen floor gradient & trap,Pour water around sink/washer zone and verify flow toward floor trap with no standing water,Bucket of water,High
+20,Bathrooms (Master & Common),Bathroom floor tile ponding test,Pour water across shower and dry zones; water should drain to floor trap within minutes,Bucket of water,Critical
+21,Bathrooms (Master & Common),Bathroom wall & floor hollow tiles,Tap all bathroom tiles (remember HDB 3-year non-hacking rule — report defects before reno),Metal tapping rod,Critical
+22,Bathrooms (Master & Common),WC flushing & base silicone seal,Flush both WCs 3x; check cistern refill speed water pressure and leakage around floor base,Water + dry tissue,Critical
+23,Bathrooms (Master & Common),Basin tap mixer & trap leakage,Run basin tap full blast for 2 mins; wipe bottle trap and flexible hoses with dry tissue,Dry tissue,High
+24,Bathrooms (Master & Common),Shower mixer pressure & drainage,Test shower head pressure hot/cold pipe caps and check for seepage near kerb/door frame,Water test,High
+25,Bathrooms (Master & Common),Bathroom exhaust/window & louvres,Test top-hung bathroom window hinges/handles and verify smooth latching,Hand test,Medium
+26,Electrical & Data,All 13A power sockets & switches,Plug a socket tester or phone charger into every 13A outlet; check switch plates sit flush,Socket tester / charger,Critical
+27,Electrical & Data,DB circuit breaker & RCCB trip test,Press the RCCB test button in the DB box to verify main trip protection works cleanly,Hand test,Critical
+28,Electrical & Data,Lighting points & doorbell,Check all ceiling rose lamp points and main door chime operate with corresponding switches,Test bulb / visual,High
+29,Electrical & Data,Fibre TP & LAN data ports,Verify NetLink Trust fibre termination point (FTP) intact and RJ45 room ports cleanly terminated,Visual + LAN tester,Medium
+30,Aircon Ledge & Common Checks,Aircon ledge & refrigerant routing,Inspect aircon ledge railing/drainage pipe; confirm key inventory and HDB BSC submission form,Visual + checklist,High

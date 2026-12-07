@@ -20,7 +20,7 @@ export const WOODATES_ENTITY = {
   factoryAndCrew:
     'In-house carpentry factory (SILC Johor) plus full in-house carpenters, electricians, plumbers, painters, and ceiling crew. Includes daily site photo updates shared via OneDrive.',
   materialsAndQuality:
-    'E0 low-formaldehyde plywood and glue, AVIO/Blum soft-closing hinges and drawer runners, ABS edging, laminates up to $58/sheet (any Singapore brand), 3 complimentary drawers per 10ft kitchen bottom cabinet, Melmer/Aurastone/Lian Hin sintered stone options, and complimentary 30-item HDB defect check.',
+    'E0 low-formaldehyde plywood and glue, AVIO/Blum soft-closing hinges and drawer runners, ABS edging, laminates up to $58/sheet (any Singapore brand), 3 complimentary drawers per 10ft kitchen bottom cabinet, and Melmer/Aurastone/Lian Hin sintered stone options.',
   showrooms: [
     'Pioneer Centre — 1 Soon Lee St #02-64, Singapore 627605',
     'ARC 380 — 380 Jalan Besar, Singapore 209000',
@@ -218,7 +218,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     render_3d: true,
     render_revisions: 3,
     warranty_months: 24,
-    freebies: 'Complimentary 30-item HDB defect check · Laminates up to $58/sheet (any SG brand)',
+    freebies: 'Laminates up to $58/sheet (any SG brand) · 3 complimentary drawers per 10ft kitchen bottom',
     package_details: null,
     promotion_text: null,
     promotion_expiry: null,
@@ -231,7 +231,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_works:
       'Custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
-      '3D design renders, complimentary 30-item HDB defect check, 24-month workmanship warranty, and transparent 5-stage milestone payments.',
+      '3D design renders, 2D drawings, daily OneDrive site photo updates, 24-month workmanship warranty, and transparent 5-stage milestone payments.',
     excl_kitchen_top_cabinet: false,
     excl_kitchen_bottom_cabinet: false,
     excl_master_wardrobe: false,
@@ -294,7 +294,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     render_3d: true,
     render_revisions: 3,
     warranty_months: 24,
-    freebies: 'Complimentary 30-item HDB defect check · Laminates up to $58/sheet (any SG brand)',
+    freebies: 'Laminates up to $58/sheet (any SG brand) · 3 complimentary drawers per 10ft kitchen bottom',
     package_details: null,
     promotion_text: null,
     promotion_expiry: null,
@@ -307,7 +307,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_works:
       '5 custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
-      '3D design renders, complimentary 30-item HDB defect check, 24-month workmanship warranty, and 5-stage milestone payment schedule.',
+      '3D design renders, 2D drawings, daily OneDrive site photo updates, 24-month workmanship warranty, and 5-stage milestone payment schedule.',
     excl_kitchen_top_cabinet: false,
     excl_kitchen_bottom_cabinet: false,
     excl_master_wardrobe: false,
@@ -370,7 +370,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     render_3d: true,
     render_revisions: 3,
     warranty_months: 24,
-    freebies: 'Complimentary 30-item HDB defect check · Laminates up to $58/sheet (any SG brand)',
+    freebies: 'Laminates up to $58/sheet (any SG brand) · 3 complimentary drawers per 10ft kitchen bottom',
     package_details: null,
     promotion_text: null,
     promotion_expiry: null,
@@ -383,7 +383,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_works:
       '5 custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
-      '3D design renders, complimentary 30-item HDB defect check, 24-month workmanship warranty, and 5-stage milestone payment schedule.',
+      '3D design renders, 2D drawings, daily OneDrive site photo updates, 24-month workmanship warranty, and 5-stage milestone payment schedule.',
     excl_kitchen_top_cabinet: false,
     excl_kitchen_bottom_cabinet: false,
     excl_master_wardrobe: false,
