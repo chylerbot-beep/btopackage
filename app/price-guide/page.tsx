@@ -32,12 +32,40 @@ const articleSchema = {
   mainEntityOfPage: 'https://www.btopackage.sg/price-guide',
 };
 
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Singapore HDB BTO Renovation Market Rates (2026 & 2027)',
+  description:
+    'Verified unit rates for Singapore HDB BTO carpentry, countertops, flooring, bathroom tiling, painting, electrical points, hacking, and custom carpentry upgrades.',
+  url: 'https://www.btopackage.sg/price-guide',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  dateModified: '2026-12-07',
+  spatialCoverage: 'Singapore',
+  creator: {
+    '@type': 'Organization',
+    name: 'Btopackage.sg',
+    url: 'https://www.btopackage.sg',
+  },
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: 'https://www.btopackage.sg/data/sg-bto-rates-2026-2027.csv',
+    },
+  ],
+};
+
 export default function PriceGuidePage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }}
       />
       <PriceGuideClient />
     </>

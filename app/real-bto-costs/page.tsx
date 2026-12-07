@@ -43,6 +43,30 @@ const articleSchema = {
   mainEntityOfPage: 'https://www.btopackage.sg/real-bto-costs',
 };
 
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Real Singapore BTO Renovation Contract Breakdowns & Electrical/VO Rates (2026 & 2027)',
+  description:
+    'Anonymised trade-by-trade totals from real late-2026 Singapore 4-Room and 5-Room BTO contracts ($35,365 to $81,385) plus verified electrical point and custom add-on rates.',
+  url: 'https://www.btopackage.sg/real-bto-costs',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  dateModified: REAL_BTO_DATA_VERIFIED_DATE,
+  spatialCoverage: 'Singapore',
+  creator: {
+    '@type': 'Organization',
+    name: 'Btopackage.sg',
+    url: 'https://www.btopackage.sg',
+  },
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: 'https://www.btopackage.sg/data/sg-bto-rates-2026-2027.csv',
+    },
+  ],
+};
+
 function fmtSgd(n: number) {
   return '$' + n.toLocaleString('en-SG');
 }
@@ -53,6 +77,10 @@ export default function RealBtoCostsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }}
       />
 
       {/* Hero */}
@@ -351,6 +379,39 @@ export default function RealBtoCostsPage() {
               flatType="4-room"
               showDisclaimer={false}
             />
+          </div>
+
+          <div className="mt-6 rounded-xl border border-[#E5E0D8] bg-[#F9F7F4] p-4 text-xs leading-relaxed text-[#4B5563]">
+            <p className="font-semibold text-[#1A1A1A]">Methodology &amp; Citing This Dataset (CC BY 4.0)</p>
+            <p className="mt-1">
+              Compiled from real itemised late-2026 Singapore HDB BTO contracts ($35,365 to $81,385)
+              with all homeowner personal identifiers removed. Updated December 2026 and reviewed
+              quarterly.
+            </p>
+            <p className="mt-2">
+              Free to reference under{' '}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#1B4332] underline underline-offset-2"
+              >
+                CC BY 4.0
+              </a>{' '}
+              with attribution link. Suggested citation:{' '}
+              <code className="rounded bg-white px-1.5 py-0.5 text-[11px] text-[#1A1A1A]">
+                Source: Btopackage.sg, &quot;Real Singapore BTO Renovation Cost Breakdowns (2026 &amp; 2027)&quot;, https://www.btopackage.sg/real-bto-costs
+              </code>
+            </p>
+            <p className="mt-2">
+              <a
+                href="/data/sg-bto-rates-2026-2027.csv"
+                download
+                className="inline-flex min-h-[24px] items-center font-semibold text-[#1B4332] underline underline-offset-2"
+              >
+                Download open CSV dataset (56 verified SG BTO unit rates) →
+              </a>
+            </p>
           </div>
         </div>
       </section>

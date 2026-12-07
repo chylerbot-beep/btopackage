@@ -357,9 +357,42 @@ export default function PriceGuideClient() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-xs leading-relaxed text-[#9CA3AF]">
+        <p className="mt-4 text-xs leading-relaxed text-[#4B5563]">
           Prices are indicative and subject to market changes.
         </p>
+
+        <div className="mt-5 rounded-xl border border-[#E5E0D8] bg-white p-4 text-xs leading-relaxed text-[#4B5563]">
+          <p className="font-semibold text-[#1A1A1A]">Methodology &amp; Citing This Dataset (CC BY 4.0)</p>
+          <p className="mt-1">
+            Rates are cross-checked against real itemised late-2026 Singapore HDB BTO contracts
+            ($35K–$81K) and published 2026 Singapore contractor price lists (reviewed quarterly ahead
+            of HDB key collection cycles; prices exclude GST unless stated).
+          </p>
+          <p className="mt-2">
+            Free to reuse under{' '}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#1B4332] underline underline-offset-2"
+            >
+              CC BY 4.0
+            </a>{' '}
+            with attribution link. Suggested citation:{' '}
+            <code className="rounded bg-[#F3EFE9] px-1.5 py-0.5 text-[11px] text-[#1A1A1A]">
+              Source: Btopackage.sg, &quot;BTO Reno Market Rates in Singapore (2026 &amp; 2027)&quot;, https://www.btopackage.sg/price-guide
+            </code>
+          </p>
+          <p className="mt-2">
+            <a
+              href="/data/sg-bto-rates-2026-2027.csv"
+              download
+              className="inline-flex min-h-[24px] items-center font-semibold text-[#1B4332] underline underline-offset-2"
+            >
+              Download open CSV dataset (56 verified SG BTO unit rates) →
+            </a>
+          </p>
+        </div>
       </div>
 
       <footer className="bg-[#1B4332] px-4 py-10 text-sm">
