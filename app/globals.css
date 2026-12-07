@@ -42,3 +42,20 @@ button,
   align-items: center;
   justify-content: center;
 }
+
+.comparison-table td[data-col]::before {
+  content: attr(data-col);
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+@media (min-width: 1280px) {
+  .comparison-table--wide td[data-col]::before {
+    display: none;
+  }
+}

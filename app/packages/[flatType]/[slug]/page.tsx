@@ -778,7 +778,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
       {firm.name?.toLowerCase().includes('woodates') && <WoodatesEntityBlock />}
 
       <div className="mt-6 pb-20 md:pb-6">
-        <ComparisonTable flatType={flatType} />
+        <ComparisonTable flatType={flatType} narrowContainer />
       </div>
 
       {firm.whatsapp_number ? (
