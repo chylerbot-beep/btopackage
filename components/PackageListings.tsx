@@ -281,11 +281,6 @@ function VerifiedCard({
             >
               {formatPrice(pkg.price_nett)} nett
             </p>
-            {pkg.flat_type === '3-room' && pkg.slug === 'woodates-3-room-signature' && (
-              <p className="text-[12px] font-medium text-[#16A34A]">
-                $15,888 ex-flooring (OCS-IN option)
-              </p>
-            )}
           </div>
         )}
 

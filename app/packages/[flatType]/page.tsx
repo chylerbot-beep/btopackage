@@ -128,7 +128,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </h1>
 
         <p className="mb-4 text-sm text-[#6B7280]">
-          Verified partner packages + 2026 Singapore public benchmarks · Line-by-line scope inclusions &amp; OCS-IN options · HDB licence numbers checked
+          Verified partner packages + 2026 Singapore public benchmarks · Line-by-line scope inclusions &amp; exclusions · HDB licence numbers checked
         </p>
 
         <div className="mb-6 flex flex-wrap gap-2 text-xs">

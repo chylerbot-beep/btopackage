@@ -132,7 +132,7 @@ export default async function Home() {
           </h1>
 
           <p className="mt-3 max-w-[560px] text-base" style={{ color: 'rgba(255,255,255,0.82)' }}>
-            Compare transparent 3-Room, 4-Room &amp; 5-Room BTO packages from HDB-licensed interior design firms with solid Google ratings. Check exact inclusions, exclusions, and OCS-IN options before you WhatsApp.
+            Compare transparent 3-Room, 4-Room &amp; 5-Room BTO packages from HDB-licensed interior design firms with solid Google ratings. Check exact inclusions, exclusions, and warranties before you WhatsApp.
           </p>
         </div>
       </section>
@@ -172,7 +172,7 @@ export default async function Home() {
                   <td className="px-4 py-3 text-[#374151]">$36,100 – $52,500</td>
                   <td className="px-4 py-3 font-semibold text-[#1B4332]">
                     <Link href="/packages/3-room/woodates-3-room-signature" className="underline underline-offset-2">
-                      $23,888 nett ($15,888 ex-flooring)
+                      $23,888 nett
                     </Link>
                   </td>
                 </tr>

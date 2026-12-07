@@ -23,8 +23,6 @@ export const WOODATES_ENTITY = {
     'Pioneer Centre — 1 Soon Lee St #02-64, Singapore 627605',
     'ARC 380 — 380 Jalan Besar, Singapore 209000',
   ],
-  ocsPolicy:
-    'For OCS-IN flats (where HDB provides flooring), Woodates reallocates the ~$10,000 flooring allowance toward custom carpentry such as a TV console or entrance cabinetry. 3-Room BTO owners can also choose the $15,888 ex-flooring option.',
   transparentExclusions: [
     'False ceiling and cove lighting',
     'Feature wall and kitchen backsplash upgrades',
@@ -178,8 +176,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     slug: 'woodates-3-room-signature',
     flat_type: '3-room',
     price_nett: 23888,
-    ex_flooring_price: 15888,
-    price_subtitle: '$23,888 nett ($15,888 ex-flooring / OCS-IN option)',
+    price_subtitle: '$23,888 nett (vs. $36.1k–$52.5k 2026 SG market average)',
     image_url: WOODATES_ENTITY.heroImageUrl,
     images: [WOODATES_ENTITY.heroImageUrl],
     is_featured: true,
@@ -197,7 +194,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     common_wardrobe_room3_full_height: null,
     board_grade: 'E0 low-formaldehyde plywood',
     flooring_type: 'vinyl LVT',
-    flooring_rooms_covered: 'Living room + 2 bedrooms (or $15,888 ex-flooring / OCS-IN carpentry reallocation)',
+    flooring_rooms_covered: 'Living room + 2 bedrooms',
     vinyl_thickness_mm: 5,
     screeding_included: true,
     countertop_material: 'quartz',
@@ -224,11 +221,11 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     promotion_text: null,
     promotion_expiry: null,
     summary:
-      'Woodates Design & Build 3-Room BTO package at $23,888 nett ($15,888 ex-flooring for OCS-IN flats). Built in-house at Woodates’ SILC Johor factory using E0 low-formaldehyde plywood with a 24-month workmanship warranty.',
+      'Woodates Design & Build 3-Room BTO package at $23,888 nett — compared against $36,100–$52,500 typical 2026 Singapore full-home budgets. Built in-house at Woodates’ SILC Johor factory using E0 low-formaldehyde plywood with a 24-month workmanship warranty.',
     description_carpentry:
       'Kitchen top and bottom cabinets plus master and common bedroom wardrobes built with E0 low-formaldehyde plywood and laminates up to $58/sheet (any SG brand).',
     description_finishes:
-      'Whole-unit vinyl LVT flooring with cement screeding ($15,888 ex-flooring or OCS-IN carpentry reallocation available), quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
+      'Whole-unit vinyl LVT flooring with cement screeding, quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
     description_works:
       'Custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
@@ -273,7 +270,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     common_wardrobe_room3_full_height: true,
     board_grade: 'E0 low-formaldehyde plywood',
     flooring_type: 'vinyl LVT',
-    flooring_rooms_covered: 'Living room + 3 bedrooms (OCS-IN reallocates ~$10K flooring allowance to custom carpentry)',
+    flooring_rooms_covered: 'Living room + 3 bedrooms',
     vinyl_thickness_mm: 5,
     screeding_included: true,
     countertop_material: 'quartz',
@@ -304,7 +301,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_carpentry:
       'Kitchen top and bottom cabinets plus master and common bedroom wardrobes built with E0 low-formaldehyde plywood and laminates up to $58/sheet (any SG brand).',
     description_finishes:
-      'Whole-unit vinyl LVT flooring with cement screeding (OCS-IN flats reallocate the ~$10K flooring allowance toward custom carpentry such as TV console or entrance cabinetry), quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
+      'Whole-unit vinyl LVT flooring with cement screeding, quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
     description_works:
       '5 custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
@@ -349,7 +346,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     common_wardrobe_room3_full_height: true,
     board_grade: 'E0 low-formaldehyde plywood',
     flooring_type: 'vinyl LVT',
-    flooring_rooms_covered: 'Living/dining + 3 bedrooms (OCS-IN reallocates ~$10K flooring allowance to custom carpentry)',
+    flooring_rooms_covered: 'Living/dining + 3 bedrooms',
     vinyl_thickness_mm: 5,
     screeding_included: true,
     countertop_material: 'quartz',
@@ -380,7 +377,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_carpentry:
       'Kitchen top and bottom cabinets plus master and common bedroom wardrobes built with E0 low-formaldehyde plywood and laminates up to $58/sheet (any SG brand).',
     description_finishes:
-      'Whole-unit vinyl LVT flooring with cement screeding (OCS-IN flats reallocate the ~$10K flooring allowance toward custom carpentry such as TV console or entrance cabinetry), quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
+      'Whole-unit vinyl LVT flooring with cement screeding, quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
     description_works:
       '5 custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:

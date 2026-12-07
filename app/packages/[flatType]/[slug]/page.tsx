@@ -469,11 +469,6 @@ export default async function PackagePage({ params }: PackagePageProps) {
             <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
               {displayFlatType} BTO Package
             </p>
-            {flatType === '3-room' && params.slug === 'woodates-3-room-signature' && (
-              <p className="mt-1 text-sm font-semibold text-[#16A34A]">
-                $15,888 ex-flooring option available for OCS-IN flats
-              </p>
-            )}
           </div>
           {firm.whatsapp_number ? (
             <WhatsAppButton

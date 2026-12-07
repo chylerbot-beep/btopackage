@@ -56,13 +56,6 @@ export default function WoodatesEntityBlock() {
             {WOODATES_ENTITY.showrooms.join(' · ')}
           </dd>
         </div>
-
-        <div className="rounded-lg bg-[#F0F7F4] p-3 sm:col-span-2">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-[#1B4332]">
-            OCS-IN vs. OCS-OUT Flooring Policy
-          </dt>
-          <dd className="mt-1 text-[#1A1A1A]">{WOODATES_ENTITY.ocsPolicy}</dd>
-        </div>
       </dl>
 
       <div className="mt-5">

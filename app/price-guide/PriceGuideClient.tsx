@@ -221,7 +221,7 @@ export default function PriceGuideClient() {
                   <td className="py-2.5 px-2 text-[#374151]">$36,100 – $52,500</td>
                   <td className="py-2.5 pl-2 font-semibold text-[#1B4332]">
                     <Link href="/packages/3-room/woodates-3-room-signature" className="underline underline-offset-2">
-                      $23,888 nett ($15,888 ex-flooring)
+                      $23,888 nett
                     </Link>
                   </td>
                 </tr>

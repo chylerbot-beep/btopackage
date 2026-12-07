@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.btopackage.sg'),
   title: 'Verified BTO Renovation Packages Singapore (2026) | Btopackage.sg',
   description:
-    'Compare 2026 3-Room, 4-Room & 5-Room BTO renovation packages in Singapore. Check exact inclusions, HDB licence numbers, warranties, and OCS-IN options before you WhatsApp.',
+    'Compare 2026 & 2027 3-Room, 4-Room & 5-Room BTO renovation packages in Singapore. Check exact inclusions, HDB licence numbers, and warranties before you WhatsApp.',
   openGraph: {
     title: 'Verified BTO Renovation Packages Singapore (2026) | Btopackage.sg',
     description:
