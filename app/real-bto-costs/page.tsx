@@ -99,7 +99,7 @@ export default function RealBtoCostsPage() {
             Base BTO packages in Singapore start at $23,888–$35,888, yet real finished 4-Room and
             5-Room BTO contracts typically land between $35,000 and $81,000+ once custom carpentry,
             bathroom overlays, glass doors, and electrical points are added. Below are three real,
-            fully anonymised late-2026 Woodates BTO contracts plus exact itemised unit rates.
+            fully anonymised late-2026 Singapore HDB BTO contracts plus exact itemised unit rates.
           </p>
           <p className="mt-2 text-xs text-white/70">
             Data verified from real Singapore BTO contracts on {REAL_BTO_DATA_VERIFIED_DATE}. All

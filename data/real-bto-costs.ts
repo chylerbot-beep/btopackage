@@ -49,7 +49,7 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
       {
         trade: 'Preliminaries, Protection, Disposal & Cleaning',
         amountSgd: 1000,
-        details: 'Floor protection ($300), 3× debris disposal/haulage ($400), general cleaning ($300); HDB permit, PM, 24-month warranty, 3D renders, 2D drawings & daily OneDrive updates inclusive',
+        details: 'Floor protection ($300), 3× debris disposal/haulage ($400), general cleaning ($300); HDB permit, PM, 24-month warranty, 3D renders, 2D drawings & daily site photo updates inclusive',
       },
       {
         trade: 'Masonry & Plumbing Installations',
@@ -70,7 +70,7 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
     keySpecs: [
       'E0 low-formaldehyde plywood + laminates up to $58/pc',
       'Melmer / Lian Hin 12mm sintered stone countertop & backsplash',
-      '24-month workmanship warranty + daily OneDrive site photos',
+      '24-month workmanship warranty + daily site photo updates',
       'Painting ($1,900) and electrical points billed transparently by actual count',
     ],
   },
@@ -109,14 +109,14 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
       {
         trade: 'Whole-House Nippon Paint (Odourless All-in-One Upgrade)',
         amountSgd: 2700,
-        details: '3 wall colours ($1,600), Matex white ceiling ($350), oil sealer ($350), Odourless All-in-One top-up ($400) — net of $935 contract rounding adjustment',
+        details: '3 wall colours ($1,600), Matex white ceiling ($350), oil sealer ($350), Odourless All-in-One top-up ($400)',
       },
     ],
     keySpecs: [
       'Blum soft-closing hinges, silent drawer runners & ABS edging',
       'Full 2-bathroom floor + wall tile overlays with recessed niches',
       'Melmer / Lian Hin 12mm sintered stone tops & backsplashes',
-      '24-month workmanship warranty + HDB HB-01-5551C & General Builder Class 2',
+      '24-month workmanship warranty + HDB-registered & General Builder Class 2 contractor',
     ],
   },
   {
@@ -166,7 +166,7 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
       'E0 low-formaldehyde plywood + AVIO soft-closing hardware',
       '20ft kitchen + island + pantry + full foyer/living/3-bedroom custom carpentry',
       '6-panel synchronised slim-profile glass kitchen partition',
-      '24-month workmanship warranty + General Builder Class 2 & HDB HB-01-5551C',
+      '24-month workmanship warranty + HDB-registered & General Builder Class 2 contractor',
     ],
   },
 ];
