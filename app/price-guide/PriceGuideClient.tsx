@@ -255,8 +255,8 @@ export default function PriceGuideClient() {
             <Link href="/directory" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Directory
             </Link>
-            <Link href="/guides" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              Guides
+            <Link href="/packages/4-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              4-Room Packages
             </Link>
             <Link href="/privacy" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Privacy
@@ -269,12 +269,6 @@ export default function PriceGuideClient() {
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
               © 2026 Btopackage.sg · Independent directory · No referral fees
             </p>
-            <Link
-              href="/submit"
-              className="text-xs font-medium text-[rgba(255,255,255,0.85)] hover:text-white"
-            >
-              HDB-licensed firm? Submit a free listing →
-            </Link>
           </div>
         </div>
       </footer>

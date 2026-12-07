@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import PriceContextBar from '@/components/PriceContextBar';
 import PackageListings, { type PackageRow } from '@/components/PackageListings';
 import { MARKET_PRICE_INDEX } from '@/lib/priceIndex';
-import { createServerClient } from '@/lib/supabase/server';
+import { createPublicServerClient } from '@/lib/supabase/server';
 import type { FlatType } from '@/lib/types';
 
 const VALID_FLAT_TYPES = ['3-room', '4-room', '5-room'] as const;
@@ -50,7 +50,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   // Fetch packages for this flat type
-  const supabase = await createServerClient({
+  const supabase = createPublicServerClient({
     supabaseKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
   });
 
@@ -172,9 +172,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
               © 2026 Btopackage.sg · Independent directory · No referral fees
             </p>
-            <Link href="/submit" className="text-xs font-medium text-[rgba(255,255,255,0.85)] hover:text-white">
-              HDB-licensed firm? Submit a free listing →
-            </Link>
           </div>
         </div>
       </footer>

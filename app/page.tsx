@@ -1,7 +1,16 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import HomeClient from '@/components/HomeClient';
 import { type FirmRow, type PackageRow } from '@/components/PackageListings';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicServerClient } from '@/lib/supabase/server';
+
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://www.btopackage.sg/',
+  },
+};
 
 function getFirm(value: PackageRow['id_firm']): FirmRow | null {
   if (!value) return null;
@@ -9,7 +18,7 @@ function getFirm(value: PackageRow['id_firm']): FirmRow | null {
 }
 
 export default async function Home() {
-  const supabase = await createClient({
+  const supabase = createPublicServerClient({
     supabaseKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
   });
 
@@ -37,14 +46,15 @@ export default async function Home() {
 
   const packages = (data ?? []) as PackageRow[];
   const seenFirmIds = new Set<string>();
-  const verifiedFirms = packages
-    .map((pkg) => getFirm(pkg.id_firm))
-    .filter((firm): firm is FirmRow => {
-      if (!firm?.id || !firm.hdb_license_verified) return false;
-      if (seenFirmIds.has(firm.id)) return false;
+  const verifiedFirmEntries = packages
+    .reduce<Array<{ firm: FirmRow; pkg: PackageRow }>>((entries, pkg) => {
+      const firm = getFirm(pkg.id_firm);
+      if (!firm?.id || !firm.hdb_license_verified || !pkg.slug?.trim()) return entries;
+      if (seenFirmIds.has(firm.id)) return entries;
       seenFirmIds.add(firm.id);
-      return true;
-    })
+      entries.push({ firm, pkg });
+      return entries;
+    }, [])
     .slice(0, 10);
 
   return (
@@ -69,22 +79,22 @@ export default async function Home() {
             '@context': 'https://schema.org',
             '@type': 'ItemList',
             name: 'Verified BTO Renovation Firms Singapore',
-            itemListElement: verifiedFirms.reduce<Array<{
+            itemListElement: verifiedFirmEntries.reduce<Array<{
               '@type': 'ListItem';
               position: number;
               name: string;
               url: string;
-            }>>((items, firm) => {
-              const firmSlug = firm.slug?.trim();
+            }>>((items, { firm, pkg }) => {
+              const pkgSlug = pkg.slug?.trim();
               const firmName = firm.name?.trim();
 
-              if (!firmSlug || !firmName) return items;
+              if (!pkgSlug || !firmName) return items;
 
               items.push({
                 '@type': 'ListItem',
                 position: items.length + 1,
                 name: firmName,
-                url: `https://www.btopackage.sg/packages/4-room/${firmSlug}`,
+                url: `https://www.btopackage.sg/packages/${pkg.flat_type}/${pkgSlug}`,
               });
 
               return items;
@@ -307,8 +317,8 @@ export default async function Home() {
             <Link href="/directory" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Directory
             </Link>
-            <Link href="/guides" className="text-[rgba(255,255,255,0.7)] hover:text-white">
-              Guides
+            <Link href="/packages/4-room" className="text-[rgba(255,255,255,0.7)] hover:text-white">
+              4-Room Packages
             </Link>
             <Link href="/privacy" className="text-[rgba(255,255,255,0.7)] hover:text-white">
               Privacy
@@ -321,12 +331,6 @@ export default async function Home() {
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
               © 2026 Btopackage.sg · Independent directory · No referral fees
             </p>
-            <Link
-              href="/submit"
-              className="text-xs font-medium text-[rgba(255,255,255,0.85)] hover:text-white"
-            >
-              HDB-licensed firm? Submit a free listing →
-            </Link>
           </div>
         </div>
       </footer>

@@ -5,7 +5,7 @@ import PackageHeroImage from '@/components/PackageHeroImage';
 import PriceContextBar from '@/components/PriceContextBar';
 import TrustChecklist from '@/components/TrustChecklist';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { createServerClient } from '@/lib/supabase/server';
+import { createPublicServerClient } from '@/lib/supabase/server';
 
 const VALID_FLAT_TYPES = ['3-room', '4-room', '5-room'] as const;
 type FlatType = (typeof VALID_FLAT_TYPES)[number];
@@ -78,7 +78,7 @@ const getPackageImageUrl = (pkg: Awaited<ReturnType<typeof fetchPackage>>) => {
 };
 
 async function fetchPackage(flatType: string, slug: string) {
-  const supabase = await createServerClient();
+  const supabase = createPublicServerClient();
   const { data: pkg } = await supabase
     .from('package')
     .select(`

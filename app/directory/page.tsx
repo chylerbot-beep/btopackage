@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicServerClient } from '@/lib/supabase/server';
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'HDB-Licensed Interior Design Firms Singapore | Btopackage.sg Directory',
@@ -23,21 +25,47 @@ type FirmRow = {
   known_for: string | null;
 };
 
+type ActivePackageLinkRow = {
+  firm_id: string | null;
+  flat_type: string | null;
+  slug: string | null;
+  price_nett: number | null;
+};
+
 export default async function DirectoryPage() {
-  const supabase = await createClient({
+  const supabase = createPublicServerClient({
     supabaseKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
   });
 
-  const { data } = await supabase
-    .from('id_firm')
-    .select(
-      'id, name, slug, google_rating, google_review_count, hdb_license_number, hdb_license_verified, casetrust_accredited, known_for',
-    )
-    .is('deleted_at', null)
-    .eq('is_complete', true)
-    .order('name', { ascending: true });
+  const [{ data }, { data: activePackages }] = await Promise.all([
+    supabase
+      .from('id_firm')
+      .select(
+        'id, name, slug, google_rating, google_review_count, hdb_license_number, hdb_license_verified, casetrust_accredited, known_for',
+      )
+      .is('deleted_at', null)
+      .eq('is_complete', true)
+      .order('name', { ascending: true }),
+    supabase
+      .from('package')
+      .select('firm_id, flat_type, slug, price_nett')
+      .eq('status', 'active')
+      .eq('package_type', 'bto')
+      .is('deleted_at', null)
+      .not('slug', 'is', null)
+      .order('price_nett', { ascending: true }),
+  ]);
 
   const firms = (data ?? []) as FirmRow[];
+  const firmPackagePath = new Map<string, string>();
+  for (const pkg of (activePackages ?? []) as ActivePackageLinkRow[]) {
+    if (!pkg.firm_id || !pkg.flat_type || !pkg.slug?.trim()) continue;
+    const candidatePath = `/packages/${pkg.flat_type}/${pkg.slug.trim()}`;
+    const existing = firmPackagePath.get(pkg.firm_id);
+    if (!existing || (pkg.flat_type === '4-room' && !existing.startsWith('/packages/4-room/'))) {
+      firmPackagePath.set(pkg.firm_id, candidatePath);
+    }
+  }
 
   const directorySchema = {
     '@context': 'https://schema.org',
@@ -47,12 +75,15 @@ export default async function DirectoryPage() {
       'Directory of verified HDB-licensed interior design firms on Btopackage.sg',
     url: 'https://www.btopackage.sg/directory',
     numberOfItems: firms.length,
-    itemListElement: firms.map((firm, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: firm.name,
-      url: `https://www.btopackage.sg/packages/4-room/${firm.slug}`,
-    })),
+    itemListElement: firms.map((firm, i) => {
+      const pkgPath = firmPackagePath.get(firm.id);
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        name: firm.name,
+        ...(pkgPath ? { url: `https://www.btopackage.sg${pkgPath}` } : {}),
+      };
+    }),
   };
 
   return (
@@ -84,12 +115,10 @@ export default async function DirectoryPage() {
           <p className="text-[#6B7280]">No firms listed yet. Check back soon.</p>
         ) : (
           <ul className="space-y-3">
-            {firms.map((firm) => (
-              <li key={firm.id}>
-                <Link
-                  href={`/packages/4-room/${firm.slug}`}
-                  className="flex items-start justify-between gap-4 rounded-xl border border-[#E5E0D8] bg-white p-5 transition-shadow hover:shadow-md"
-                >
+            {firms.map((firm) => {
+              const pkgHref = firmPackagePath.get(firm.id);
+              const cardInner = (
+                <>
                   <div className="min-w-0">
                     <p
                       className="font-semibold text-[#1A1A1A]"
@@ -137,47 +166,44 @@ export default async function DirectoryPage() {
                     </div>
                   </div>
 
-                  <svg
-                    aria-hidden="true"
-                    className="mt-1 h-4 w-4 shrink-0 text-[#9CA3AF]"
-                    fill="none"
-                    viewBox="0 0 16 16"
-                  >
-                    <path
-                      d="M6 3l5 5-5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
-              </li>
-            ))}
+                  {pkgHref && (
+                    <svg
+                      aria-hidden="true"
+                      className="mt-1 h-4 w-4 shrink-0 text-[#9CA3AF]"
+                      fill="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="M6 3l5 5-5 5"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </>
+              );
+
+              return (
+                <li key={firm.id}>
+                  {pkgHref ? (
+                    <Link
+                      href={pkgHref}
+                      className="flex items-start justify-between gap-4 rounded-xl border border-[#E5E0D8] bg-white p-5 transition-shadow hover:shadow-md"
+                    >
+                      {cardInner}
+                    </Link>
+                  ) : (
+                    <div className="flex items-start justify-between gap-4 rounded-xl border border-[#E5E0D8] bg-white p-5">
+                      {cardInner}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
-      </section>
-
-      {/* CTA */}
-      <section className="bg-[#1B4332] px-4 py-10 text-center text-white">
-        <div className="mx-auto w-full max-w-3xl">
-          <h2
-            className="text-2xl font-bold"
-            style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
-          >
-            Are you an HDB-licensed firm?
-          </h2>
-          <p className="mt-3" style={{ color: 'rgba(255,255,255,0.8)' }}>
-            Submit a free listing and reach homeowners who are actively comparing renovation
-            packages.
-          </p>
-          <Link
-            href="/submit"
-            className="mt-4 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-[#1B4332]"
-          >
-            Submit your firm →
-          </Link>
-        </div>
       </section>
 
       {/* Footer */}
@@ -210,12 +236,6 @@ export default async function DirectoryPage() {
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
               © 2026 Btopackage.sg · Independent directory · No referral fees
             </p>
-            <Link
-              href="/submit"
-              className="text-xs font-medium text-[rgba(255,255,255,0.85)] hover:text-white"
-            >
-              HDB-licensed firm? Submit a free listing →
-            </Link>
           </div>
         </div>
       </footer>

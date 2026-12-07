@@ -1,9 +1,23 @@
 import { createServerClient as createSupabaseServerClient } from '@supabase/ssr';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
 type CreateServerClientOptions = {
   supabaseKey?: string;
 };
+
+export function createPublicServerClient(options: CreateServerClientOptions = {}) {
+  return createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    options.supabaseKey ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    },
+  );
+}
 
 export async function createServerClient(options: CreateServerClientOptions = {}) {
   const cookieStore = await cookies();

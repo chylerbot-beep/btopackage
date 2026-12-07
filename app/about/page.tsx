@@ -6,6 +6,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: 'About Btopackage.sg | Verified BTO Renovation Packages Singapore',
     description:
       'Btopackage.sg was built by a Singapore homeowner who got burned by opaque renovation quotes. We make BTO package inclusions transparent so you can compare before you commit.',
+    alternates: {
+      canonical: 'https://www.btopackage.sg/about',
+    },
   };
 }
 
@@ -77,27 +80,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#1B4332] px-4 py-10 text-center text-white">
-        <div className="mx-auto w-full max-w-3xl">
-          <h2
-            className="text-2xl font-bold"
-            style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
-          >
-            Are you an HDB-licensed firm?
-          </h2>
-          <p className="mt-3" style={{ color: 'rgba(255,255,255,0.8)' }}>
-            Submit a free listing and reach homeowners who are actively comparing renovation
-            packages.
-          </p>
-          <Link
-            href="/submit"
-            className="mt-4 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-[#1B4332]"
-          >
-            Submit your firm →
-          </Link>
-        </div>
-      </section>
-
       <footer className="bg-[#1B4332] px-4 py-8 text-sm text-[rgba(255,255,255,0.7)]">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
           <p
@@ -108,10 +90,11 @@ export default function AboutPage() {
           </p>
           <nav className="flex flex-wrap gap-3">
             <Link href="/about">About</Link>
-            <Link href="/privacy">Privacy</Link>
+            <Link href="/price-guide">Price Guide</Link>
             <Link href="/directory">Directory</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </nav>
-          <Link href="/submit">HDB-licensed firm? Submit a free listing →</Link>
         </div>
       </footer>
     </main>

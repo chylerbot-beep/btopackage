@@ -226,12 +226,6 @@ export default function TermsPage() {
             <p className="text-xs text-[rgba(255,255,255,0.5)]">
               © 2026 Btopackage.sg · Independent directory · No referral fees
             </p>
-            <Link
-              href="/submit"
-              className="text-xs font-medium text-[rgba(255,255,255,0.85)] hover:text-white"
-            >
-              HDB-licensed firm? Submit a free listing →
-            </Link>
           </div>
         </div>
       </footer>
