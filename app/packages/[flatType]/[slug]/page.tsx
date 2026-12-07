@@ -459,7 +459,11 @@ export default async function PackagePage({ params }: PackagePageProps) {
       </div>
 
       <section className="mx-4 mt-4 overflow-hidden rounded-xl">
-        <PackageHeroImage imageUrl={pkg.image_url} firmName={firm.name} />
+        <PackageHeroImage
+          imageUrl={pkg.image_url}
+          firmName={firm.name}
+          heading={`${firm.name} — ${displayFlatType} BTO Package ($${priceLabel})`}
+        />
       </section>
 
       <section className="mx-4 mt-4 rounded-xl border border-[#E5E0D8] bg-white p-5">
