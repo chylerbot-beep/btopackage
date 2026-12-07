@@ -38,6 +38,9 @@ type ActivePackageLinkRow = {
   price_nett: number | null;
 };
 
+const HDB_DRC_URL =
+  'https://services2.hdb.gov.sg/webapp/BN31AWERRCMobile/BN31PListingContractor.jsp';
+
 const BENCHMARK_FIRMS = [
   {
     name: 'Woodates Design & Build',
@@ -82,21 +85,29 @@ const HDB_VERIFICATION_STEPS = [
     title: '1. Confirm active HDB DRC registration (HB- licence)',
     detail:
       'Search the contractor’s exact legal company name or HB- licence number on the official HDB Directory of Renovation Contractors (DRC). Any firm carrying out HDB hacking, masonry, or wet works must hold an active listing.',
+    linkHref: HDB_DRC_URL,
+    linkLabel: 'Open official HDB DRC lookup tool ↗',
   },
   {
     title: '2. Match ACRA UEN and BCA General Builder Class 2 on your contract',
     detail:
       'Verify that the company name and ACRA UEN printed on the quotation, invoice, and deposit receipt match the licensed entity—not an unrelated marketing brand—and check General Builder Class 2 standing for builder works.',
+    linkHref: null,
+    linkLabel: null,
   },
   {
     title: '3. Audit line-by-line inclusions before comparing headline prices',
     detail:
       'Headline Singapore BTO packages vary by $15,000+ largely because some exclude flooring, bedroom wardrobes, doors, shower screens, or electrical wiring. Cross-check every quote against our 2026–2027 unit price guide and real contract breakdowns.',
+    linkHref: null,
+    linkLabel: null,
   },
   {
     title: '4. Tie payment milestones to verified physical site progress',
     detail:
       'Avoid front-loaded schedules. Standard progressive milestones split payments across signing/3D design (10–15%), start-work/material selection, tiling completion, carpentry delivery, and a final 5–10% handover retention.',
+    linkHref: null,
+    linkLabel: null,
   },
 ] as const;
 
@@ -419,6 +430,18 @@ export default async function DirectoryPage() {
             >
               <h3 className="text-sm font-bold text-[#1A1A1A]">{step.title}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">{step.detail}</p>
+              {step.linkHref && step.linkLabel && (
+                <p className="mt-2.5">
+                  <a
+                    href={step.linkHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[24px] items-center text-xs font-semibold text-[#1B4332] underline underline-offset-2"
+                  >
+                    {step.linkLabel}
+                  </a>
+                </p>
+              )}
             </div>
           ))}
         </div>
