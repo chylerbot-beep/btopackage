@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Terms of Use | Btopackage.sg',
   description:
-    'Terms of use for Btopackage.sg — an independent BTO renovation package directory. Covers listing accuracy, partner referral disclosure, and user responsibilities.',
+    'Terms of use for Btopackage.sg — an independent BTO renovation package directory. Covers listing accuracy, verification, and user responsibilities.',
   alternates: {
     canonical: 'https://www.btopackage.sg/terms',
   },
@@ -53,13 +53,11 @@ export default function TermsPage() {
               className="text-lg font-bold text-[#1A1A1A]"
               style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
             >
-              2. How Btopackage.sg is funded
+              2. Direct contact with listed firms
             </h2>
             <p className="mt-3">
-              Btopackage.sg is free for homeowners to use. When you contact a Verified Partner
-              listed on the platform and confirm a renovation contract, Btopackage.sg may earn a
-              partner referral fee from that firm at no extra cost to you. Your renovation decision
-              is entirely your own.
+              Btopackage.sg is free for homeowners to use. You contact listed interior design firms
+              directly via WhatsApp, and your renovation decision is entirely your own.
             </p>
           </div>
 

@@ -10,7 +10,7 @@ and WhatsApp firms directly.
 - Packages show exact inclusions and exclusions, not just price
 - No lead forms — users contact firms directly via WhatsApp
 - Data sourced from public HDB licence registry and firm submissions
-- Free for homeowners; Btopackage.sg may earn a partner referral fee when a renovation deal is confirmed with a Verified Partner
+- Free for homeowners to browse and compare BTO renovation packages
 
 ## Key pages
 - / — Browse and compare BTO renovation packages by flat type

@@ -74,8 +74,6 @@ export default function AboutPage() {
             collect, store, or sell your personal contact details.
           </p>
           <p>
-            If you confirm a renovation project with a Verified Partner listed on this site,
-            Btopackage.sg may earn a partner referral fee from that firm at no extra cost to you.
             We list line-by-line inclusions, exclusions, and public 2026 market benchmarks side by
             side so you can compare scopes transparently before you commit.
           </p>

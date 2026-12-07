@@ -29,9 +29,6 @@ const FLAT_GROUPS: Array<{ flatType: FlatType; label: string; anchorId: string }
   { flatType: '5-room', label: '5-Room BTO', anchorId: 'compare-5-room' },
 ];
 
-const DEFAULT_PARTNER_DISCLOSURE =
-  'Disclosure: Btopackage.sg is free for homeowners. We may earn a partner referral fee if you confirm a renovation project with a Verified Partner, at no extra cost to you.';
-
 function parseCellStatus(text: string): CellStatus {
   const excludedMatch = text.match(/^(Not in Standard|Not included|Excluded)(.*)$/i);
   if (excludedMatch) {
@@ -128,7 +125,7 @@ export default function ComparisonTable({
   flatType,
   heading,
   subheading,
-  partnerDisclosure = DEFAULT_PARTNER_DISCLOSURE,
+  partnerDisclosure = null,
   narrowContainer = false,
 }: ComparisonTableProps) {
   const showGrouped = !flatType;

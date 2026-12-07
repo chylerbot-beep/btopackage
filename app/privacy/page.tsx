@@ -44,8 +44,7 @@ export default function PrivacyPage() {
             <p className="mt-3">
               Btopackage.sg is an independent directory that helps Singapore BTO homeowners
               compare renovation packages from HDB-licensed interior design firms. The site is free
-              for homeowners; Btopackage.sg may earn a partner referral fee when a renovation
-              project is confirmed with a Verified Partner.
+              for homeowners to browse and use.
             </p>
           </div>
 
