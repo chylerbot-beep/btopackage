@@ -341,7 +341,7 @@ export default function RealBtoCostsPage() {
             className="text-2xl font-bold text-[#1A1A1A]"
             style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
           >
-            4. Five Real BTO Quotation Gotchas to Check Before Signing
+            4. Five Hidden Costs &amp; Clauses to Check Before Signing a Singapore BTO Renovation Quote
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
             {BTO_FIELD_GOTCHAS.map((g) => (
