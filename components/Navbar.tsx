@@ -63,7 +63,7 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex !min-h-[38px] items-center gap-1.5 rounded-full border border-[#D1D5DB] bg-[#F9F7F4] !px-3.5 text-[13px] font-semibold text-[#1B4332] transition-colors hover:border-[#1B4332] hover:bg-[#F0F7F4]"
+          className="md:!hidden inline-flex !min-h-[38px] items-center gap-1.5 rounded-full border border-[#D1D5DB] bg-[#F9F7F4] !px-3.5 text-[13px] font-semibold text-[#1B4332] transition-colors hover:border-[#1B4332] hover:bg-[#F0F7F4]"
         >
           <svg
             aria-hidden="true"
