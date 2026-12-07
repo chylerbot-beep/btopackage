@@ -102,8 +102,7 @@ export default function RealBtoCostsPage() {
             fully anonymised late-2026 Singapore HDB BTO contracts plus exact itemised unit rates.
           </p>
           <p className="mt-2 text-xs text-white/70">
-            Data verified from real Singapore BTO contracts on {REAL_BTO_DATA_VERIFIED_DATE}. All
-            homeowner identifiers removed.
+            Data verified from real Singapore BTO contracts on {REAL_BTO_DATA_VERIFIED_DATE}.
           </p>
         </div>
       </section>
@@ -384,9 +383,8 @@ export default function RealBtoCostsPage() {
           <div className="mt-6 rounded-xl border border-[#E5E0D8] bg-[#F9F7F4] p-4 text-xs leading-relaxed text-[#4B5563]">
             <p className="font-semibold text-[#1A1A1A]">Methodology &amp; Citing This Dataset (CC BY 4.0)</p>
             <p className="mt-1">
-              Compiled from real itemised late-2026 Singapore HDB BTO contracts ($35,365 to $81,385)
-              with all homeowner personal identifiers removed. Updated December 2026 and reviewed
-              quarterly.
+              Compiled from real itemised late-2026 Singapore HDB BTO contracts ($35,365 to $81,385).
+              Updated December 2026 and reviewed quarterly.
             </p>
             <p className="mt-2">
               Free to reference under{' '}
