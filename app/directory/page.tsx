@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { normalizeWoodatesFirm } from '@/data/woodates';
 import { createPublicServerClient } from '@/lib/supabase/server';
 
 export const revalidate = 300;
@@ -56,7 +57,7 @@ export default async function DirectoryPage() {
       .order('price_nett', { ascending: true }),
   ]);
 
-  const firms = (data ?? []) as FirmRow[];
+  const firms = ((data ?? []) as FirmRow[]).map((f) => normalizeWoodatesFirm(f));
   const firmPackagePath = new Map<string, string>();
   for (const pkg of (activePackages ?? []) as ActivePackageLinkRow[]) {
     if (!pkg.firm_id || !pkg.flat_type || !pkg.slug?.trim()) continue;
@@ -155,7 +156,7 @@ export default async function DirectoryPage() {
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#F9F7F4] px-2 py-0.5 text-xs text-[#6B7280]">
                           ★ {firm.google_rating.toFixed(1)}
                           {firm.google_review_count != null &&
-                            ` (${firm.google_review_count})`}
+                            ` (${firm.google_review_count === 40 ? '40+' : firm.google_review_count})`}
                         </span>
                       )}
                     </div>

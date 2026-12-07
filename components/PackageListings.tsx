@@ -126,7 +126,7 @@ function TrustChecklist({ firm, pkg }: { firm: FirmRow; pkg: PackageRow }) {
       label: 'Google Rating',
       value:
         firm.google_rating != null
-          ? `${firm.google_rating.toFixed(1)}★${firm.google_review_count ? ` (${firm.google_review_count} reviews)` : ''}`
+          ? `${firm.google_rating.toFixed(1)}★${firm.google_review_count ? ` (${firm.google_review_count === 40 ? '40+' : firm.google_review_count} reviews)` : ''}`
           : null,
       checked: (firm.google_rating ?? 0) >= 4.5,
     },

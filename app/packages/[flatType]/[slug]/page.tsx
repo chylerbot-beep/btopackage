@@ -7,7 +7,11 @@ import PriceContextBar from '@/components/PriceContextBar';
 import TrustChecklist from '@/components/TrustChecklist';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import WoodatesEntityBlock from '@/components/WoodatesEntityBlock';
-import { getVerifiedPackageDetail, VERIFIED_WOODATES_PACKAGES } from '@/data/woodates';
+import {
+  getVerifiedPackageDetail,
+  normalizeWoodatesFirm,
+  VERIFIED_WOODATES_PACKAGES,
+} from '@/data/woodates';
 import { createPublicServerClient } from '@/lib/supabase/server';
 
 const VALID_FLAT_TYPES = ['3-room', '4-room', '5-room'] as const;
@@ -142,7 +146,8 @@ function getFirm(pkg: Awaited<ReturnType<typeof fetchPackage>>) {
     return null;
   }
 
-  return Array.isArray(pkg.id_firm) ? pkg.id_firm[0] : pkg.id_firm;
+  const rawFirm = Array.isArray(pkg.id_firm) ? pkg.id_firm[0] : pkg.id_firm;
+  return rawFirm ? normalizeWoodatesFirm(rawFirm) : null;
 }
 
 export async function generateMetadata({ params }: PackagePageProps): Promise<Metadata> {
@@ -487,7 +492,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
         <TrustRow checked={Boolean(firm.hdb_license_verified)} text={`HDB Licence ${firm.hdb_license_number ?? '-'}`} />
         <TrustRow
           checked={typeof firm.google_rating === 'number' && firm.google_rating >= 4.5}
-          text={`Google ${typeof firm.google_rating === 'number' ? firm.google_rating.toFixed(1) : '-'}★ · ${typeof firm.google_review_count === 'number' ? firm.google_review_count.toLocaleString() : '-'} reviews`}
+          text={`Google ${typeof firm.google_rating === 'number' ? firm.google_rating.toFixed(1) : '-'}★ · ${typeof firm.google_review_count === 'number' ? (firm.google_review_count === 40 ? '40+' : firm.google_review_count.toLocaleString()) : '-'} reviews`}
         />
         <TrustRow
           checked={Boolean(pkg.warranty_months)}

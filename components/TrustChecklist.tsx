@@ -53,7 +53,11 @@ export default function TrustChecklist({
   const googleChecked = typeof googleRating === 'number' && googleRating >= 4.5;
   const googleRatingText = typeof googleRating === 'number' ? googleRating.toFixed(1) : '-';
   const googleReviewText =
-    typeof googleReviewCount === 'number' ? googleReviewCount.toLocaleString() : '-';
+    typeof googleReviewCount === 'number'
+      ? googleReviewCount === 40
+        ? '40+'
+        : googleReviewCount.toLocaleString()
+      : '-';
 
   return (
     <div className="space-y-2">

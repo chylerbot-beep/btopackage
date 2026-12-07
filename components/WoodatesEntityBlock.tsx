@@ -31,7 +31,7 @@ export default function WoodatesEntityBlock() {
             Track Record &amp; Warranty
           </dt>
           <dd className="mt-1 text-[#1A1A1A]">
-            {WOODATES_ENTITY.projectsCompleted} homes completed · {WOODATES_ENTITY.warrantyMonths}-month workmanship warranty · Google {WOODATES_ENTITY.googleRating.toFixed(1)}★ ({WOODATES_ENTITY.googleReviewCount} reviews)
+            {WOODATES_ENTITY.projectsCompleted} homes completed · {WOODATES_ENTITY.warrantyMonths}-month workmanship warranty · Google {WOODATES_ENTITY.googleRating.toFixed(1)}★ ({WOODATES_ENTITY.googleReviewDisplay} reviews)
           </dd>
         </div>
 

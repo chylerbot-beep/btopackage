@@ -12,8 +12,9 @@ export const WOODATES_ENTITY = {
   hdbLicensedSince: 2018,
   projectsCompleted: '300+',
   warrantyMonths: 24,
-  googleRating: 5.0,
-  googleReviewCount: 26,
+  googleRating: 4.9,
+  googleReviewCount: 40,
+  googleReviewDisplay: '40+',
   whatsappNumber: '6589788101',
   heroImageUrl: 'https://i.imgur.com/r2k0yVP.png',
   factoryAndCrew:
@@ -432,6 +433,30 @@ export function toPackageRow(pkg: VerifiedPackageDetail): PackageRow {
   };
 }
 
+export function normalizeWoodatesFirm<
+  T extends {
+    name?: string | null;
+    slug?: string | null;
+    google_rating?: number | null;
+    google_review_count?: number | null;
+    known_for?: string | null;
+  },
+>(firm: T): T {
+  const isWoodates =
+    firm.name?.toLowerCase().includes('woodates') ||
+    firm.slug?.toLowerCase().includes('woodates');
+  if (!isWoodates) return firm;
+
+  return {
+    ...firm,
+    google_rating: WOODATES_ENTITY.googleRating,
+    google_review_count: Math.max(firm.google_review_count ?? 0, WOODATES_ENTITY.googleReviewCount),
+    known_for: firm.known_for
+      ? firm.known_for.replace(/5\.0★\s*Google/gi, `${WOODATES_ENTITY.googleRating.toFixed(1)}★ Google`)
+      : firm.known_for,
+  };
+}
+
 /**
  * Merge Supabase package rows with verified Woodates 3/4/5-Room packages.
  * Any matching (flat_type, slug) row already in Supabase takes precedence.
@@ -440,8 +465,16 @@ export function mergeWithVerifiedPackages(
   dbPackages: PackageRow[],
   filterFlatType?: FlatType,
 ): PackageRow[] {
+  const normalizedDbPackages = dbPackages.map((pkg) => {
+    if (!pkg.id_firm) return pkg;
+    const normalizedFirm = Array.isArray(pkg.id_firm)
+      ? pkg.id_firm.map((f) => normalizeWoodatesFirm(f))
+      : normalizeWoodatesFirm(pkg.id_firm);
+    return { ...pkg, id_firm: normalizedFirm };
+  });
+
   const existingKeys = new Set(
-    dbPackages
+    normalizedDbPackages
       .filter((p) => p.slug)
       .map((p) => `${p.flat_type}::${p.slug!.trim().toLowerCase()}`),
   );
@@ -452,7 +485,7 @@ export function mergeWithVerifiedPackages(
     .filter((p) => !existingKeys.has(`${p.flat_type}::${p.slug}`))
     .map(toPackageRow);
 
-  return [...dbPackages, ...additions];
+  return [...normalizedDbPackages, ...additions];
 }
 
 export function getVerifiedPackageDetail(
