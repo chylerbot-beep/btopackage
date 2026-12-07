@@ -35,12 +35,12 @@ export const REAL_BTO_DATA_VERIFIED_DATE = '2026-12-07';
 
 export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
   {
-    id: 'sg-5rm-lean-custom-oct-2026',
+    id: 'sg-5rm-lean-custom-q4-2026',
     title: '5-Room BTO — Focused E0 Carpentry & Kitchen Build ($35,365)',
     estate: 'Singapore HDB BTO',
     flatType: '5-room',
     flatLabel: '5-Room BTO',
-    period: 'Oct 2026',
+    period: 'Q4 2026',
     scopeTier: 'Carpentry-focused (existing flooring retained)',
     totalSgd: 35365,
     summary:
@@ -64,23 +64,23 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
       {
         trade: 'Custom E0 Carpentry & 12mm Sintered Stone',
         amountSgd: 32715,
-        details: '18.8ft kitchen bottom + 12.7ft top cabinets, Melmer/Lian Hin sintered stone countertop & backsplash, tall built-in oven/storage unit, backlit mirror foyer cabinet, suspended TV console, bedroom carpentry (AVIO soft-close hardware)',
+        details: '~19ft kitchen bottom + ~13ft top cabinets, 12mm sintered stone countertop & backsplash, tall built-in oven/storage unit, backlit mirror foyer cabinet, suspended TV console, bedroom carpentry (soft-close hardware)',
       },
     ],
     keySpecs: [
-      'E0 low-formaldehyde plywood + laminates up to $58/pc',
-      'Melmer / Lian Hin 12mm sintered stone countertop & backsplash',
+      'E0 low-formaldehyde plywood + standard laminates',
+      '12mm sintered stone countertop & backsplash',
       '24-month workmanship warranty + daily site photo updates',
       'Painting ($1,900) and electrical points billed transparently by actual count',
     ],
   },
   {
-    id: 'tengah-4rm-full-custom-nov-2026',
+    id: 'tengah-4rm-full-custom-q4-2026',
     title: 'Tengah 4-Room BTO — Full Custom Carpentry, Bathroom Overlays & Glass Doors ($60,560)',
     estate: 'Tengah',
     flatType: '4-room',
     flatLabel: '4-Room BTO',
-    period: 'Nov 2026',
+    period: 'Q4 2026',
     scopeTier: 'Full custom build (2 bathroom overlays + curved carpentry + glass doors)',
     totalSgd: 60560,
     summary:
@@ -99,7 +99,7 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
       {
         trade: 'Extensive Custom E0 Carpentry (Blum Hinges) & Sintered Stone',
         amountSgd: 37810,
-        details: 'Bomb shelter tic-tac feature wall ($1,500), curved TV feature wall & console ($3,375), DB box cabinet ($875), full altar cabinet ($2,475), wet kitchen + dry pantry + Melmer/Lian Hin sintered stone tops & backsplashes, Bedroom 2 sliding wardrobe ($2,400), Master L-shaped wardrobe with concave curved & aluminium glass doors ($4,200) + standing dresser ($700)',
+        details: 'Bomb shelter tic-tac feature wall ($1,500), curved TV feature wall & console ($3,375), DB box cabinet ($875), full-height feature cabinet ($2,475), wet kitchen + dry pantry + 12mm sintered stone tops & backsplashes, Bedroom 2 sliding wardrobe ($2,400), Master L-shaped wardrobe with curved & aluminium glass doors ($4,200) + standing dresser ($700)',
       },
       {
         trade: 'Slim-Profile Aluminium Glass Doors & Shower Screens',
@@ -115,17 +115,17 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
     keySpecs: [
       'Blum soft-closing hinges, silent drawer runners & ABS edging',
       'Full 2-bathroom floor + wall tile overlays with recessed niches',
-      'Melmer / Lian Hin 12mm sintered stone tops & backsplashes',
+      '12mm sintered stone tops & backsplashes',
       '24-month workmanship warranty + HDB-registered & General Builder Class 2 contractor',
     ],
   },
   {
-    id: 'jurong-5rm-luxury-full-dec-2026',
+    id: 'jurong-5rm-luxury-full-q4-2026',
     title: 'Jurong 5-Room BTO — Full-House Luxury Carpentry, Flooring & 6-Panel Glass Kitchen ($81,385)',
     estate: 'Jurong',
     flatType: '5-room',
     flatLabel: '5-Room BTO',
-    period: 'Dec 2026',
+    period: 'Q4 2026',
     scopeTier: 'Full-house luxury custom (flooring + island kitchen + maximum storage)',
     totalSgd: 81385,
     summary:
@@ -147,9 +147,9 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
         details: '3 bedrooms 380 sqft ($2,280) + living room 460 sqft ($2,760) with PVC skirting',
       },
       {
-        trade: 'Full-House E0 Carpentry & Melmer/Aurastone/Lian Hin Sintered Stone',
+        trade: 'Full-House E0 Carpentry & 12mm Sintered Stone',
         amountSgd: 55905,
-        details: '20ft L-shaped kitchen top/bottom ($6,600) + sintered stone top & backsplash ($6,000), kitchen island + sintered stone top ($1,600), dry pantry + yard cabinets, bomb shelter shoe cabinet ($2,640), DB box cabinet ($1,650), altar ($2,500), living L-shaped + display storage, 16ft Master U-shaped wardrobe ($5,445), 10ft Bedroom 2 L-shaped wardrobe ($3,300), Bedroom 3 wardrobe + storage platform bed ($1,450)',
+        details: '20ft L-shaped kitchen top/bottom ($6,600) + sintered stone top & backsplash ($6,000), kitchen island + sintered stone top ($1,600), dry pantry + yard cabinets, bomb shelter shoe cabinet ($2,640), DB box cabinet ($1,650), full-height feature cabinet ($2,500), living L-shaped + display storage, 16ft Master U-shaped wardrobe ($5,445), 10ft Bedroom 2 L-shaped wardrobe ($3,300), Bedroom 3 wardrobe + storage platform bed ($1,450)',
       },
       {
         trade: '6-Panel Synchronised Glass Kitchen Door, Shower Screens & Doors',
@@ -163,7 +163,7 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
       },
     ],
     keySpecs: [
-      'E0 low-formaldehyde plywood + AVIO soft-closing hardware',
+      'E0 low-formaldehyde plywood + soft-closing hardware',
       '20ft kitchen + island + pantry + full foyer/living/3-bedroom custom carpentry',
       '6-panel synchronised slim-profile glass kitchen partition',
       '24-month workmanship warranty + HDB-registered & General Builder Class 2 contractor',
@@ -184,20 +184,20 @@ export const REAL_ADDON_BENCHMARKS: RealAddonBenchmark[] = [
     category: 'Carpentry Upgrade',
     priceRangeSgd: '$1,500 – $2,640',
     unit: 'per unit (5–8 ft)',
-    notes: 'Tic-tac feature wall flush panel (~$1,500) to full 2,450mm storage shoe cabinet (~$2,640).',
+    notes: 'Tic-tac feature wall flush panel (~$1,500) to full-height storage shoe cabinet (~$2,640).',
   },
   {
     item: 'Full-height DB box concealment cabinet',
     category: 'Carpentry Upgrade',
     priceRangeSgd: '$875 – $1,650',
     unit: 'per unit (2.5–5 ft)',
-    notes: 'Sized by width (750mm–1,500mm) and optional niche or flush mirror door.',
+    notes: 'Sized by width (~2.5–5 ft) and optional niche or flush mirror door.',
   },
   {
     item: 'Curved TV feature wall with console (laminate + paint)',
     category: 'Carpentry Upgrade',
     priceRangeSgd: '$3,375',
-    unit: '7.5 ft (2,270mm)',
+    unit: '~7.5 ft',
     notes: 'Custom full-height curved carpentry; flat standalone TV console starts from ~$1,300.',
   },
   {
@@ -219,7 +219,7 @@ export const REAL_ADDON_BENCHMARKS: RealAddonBenchmark[] = [
     category: 'Glass & Doors',
     priceRangeSgd: '$2,850 – $4,800',
     unit: 'per set',
-    notes: '3-panel (~900–2,000mm opening) ~$2,850; 6-panel wide opening (3,275mm) ~$4,800.',
+    notes: '3-panel standard kitchen opening ~$2,850; 6-panel wide opening (~10–11 ft) ~$4,800.',
   },
   {
     item: 'Bathroom floor & wall tile overlay (per toilet)',
