@@ -15,27 +15,29 @@ function AccordionSection({ category }: { category: PriceCategory }) {
   const [open, setOpen] = useState(true);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between px-5 py-4 text-left hover:bg-[#F9F7F4] transition-colors"
-      >
-        <span
-          className="text-base font-bold text-[#1A1A1A]"
-          style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
+    <section id={`rate-${category.id}`} className="overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white">
+      <h2 className="m-0">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="flex w-full items-center justify-between px-5 py-4 text-left hover:bg-[#F9F7F4] transition-colors"
         >
-          {category.title}
-        </span>
-        <span
-          className="text-xl leading-none text-[#1B4332] transition-transform duration-200"
-          style={{ display: 'inline-block', transform: open ? 'rotate(45deg)' : 'rotate(0deg)' }}
-          aria-hidden
-        >
-          +
-        </span>
-      </button>
+          <span
+            className="text-base font-bold text-[#1A1A1A]"
+            style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
+          >
+            {category.title}
+          </span>
+          <span
+            className="text-xl leading-none text-[#1B4332] transition-transform duration-200"
+            style={{ display: 'inline-block', transform: open ? 'rotate(45deg)' : 'rotate(0deg)' }}
+            aria-hidden="true"
+          >
+            +
+          </span>
+        </button>
+      </h2>
 
       <div
         className="overflow-hidden transition-all duration-300"
@@ -44,16 +46,19 @@ function AccordionSection({ category }: { category: PriceCategory }) {
       >
         <div className="px-5 pb-4">
           {category.unitNote && (
-            <p className="border-b border-[#F3EFE8] py-2 text-xs text-[#9CA3AF]">
+            <p className="border-b border-[#F3EFE8] py-2 text-xs text-[#4B5563]">
               {category.unitNote}
             </p>
           )}
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
+              <caption className="sr-only">
+                Singapore {category.title} BTO renovation market rates for 2026 and 2027
+              </caption>
               <thead>
-                <tr className="border-b border-[#E5E0D8] text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
+                <tr className="border-b border-[#E5E0D8] text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
                   <th scope="col" className="py-2 pr-3">Scope Item</th>
-                  <th scope="col" className="py-2 px-2 text-right">2026 Market Rate</th>
+                  <th scope="col" className="py-2 px-2 text-right">2026–2027 Rate</th>
                   <th scope="col" className="py-2 pl-2 text-right">Unit</th>
                 </tr>
               </thead>
@@ -94,7 +99,7 @@ function AccordionSection({ category }: { category: PriceCategory }) {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -102,8 +107,8 @@ type FaqItem = { q: string; a: string };
 
 const faqs: FaqItem[] = [
   {
-    q: 'How much does a BTO renovation cost in Singapore in 2026?',
-    a: "According to MoneySmart's HDB Renovation Cost & Loan Guide (2026), average BTO renovation costs are: 3-Room $36,100-$43,700 · 4-Room $51,000-$61,800 · 5-Room $67,000-$82,400. Costs vary based on scope of work, material choices, and how much carpentry is included. A lean renovation sits at the lower end - more carpentry, false ceilings, and premium finishes push it higher.",
+    q: 'How much does a BTO renovation cost in Singapore in 2026 & 2027?',
+    a: "Based on Qanvast's 2026 BTO data (341 projects) and MoneySmart's HDB Renovation Cost Guide, typical full custom BTO renovation budgets are: 3-Room $36,100–$52,500 · 4-Room $50,000–$61,800 · 5-Room $60,600–$82,400. Fixed nett packages from direct-factory HDB contractors start lower ($23,888 for 3-Room, $32,888 for 4-Room, $35,888 for 5-Room) depending on carpentry footage and optional add-ons.",
   },
   {
     q: 'What does "per foot run" mean in renovation quotes?',
@@ -128,29 +133,31 @@ function FaqAccordion({ faq }: { faq: FaqItem }) {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="flex w-full items-start justify-between gap-3 px-5 py-4 text-left hover:bg-[#F9F7F4] transition-colors"
-      >
-        <span className="flex-1 text-sm font-semibold leading-snug text-[#1A1A1A]">
-          {faq.q}
-        </span>
-        <span
-          className="mt-0.5 shrink-0 text-xl leading-none text-[#1B4332] transition-transform duration-200"
-          style={{ display: 'inline-block', transform: open ? 'rotate(45deg)' : 'rotate(0deg)' }}
-          aria-hidden
+      <h3 className="m-0">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="flex w-full items-start justify-between gap-3 px-5 py-4 text-left hover:bg-[#F9F7F4] transition-colors"
         >
-          +
-        </span>
-      </button>
+          <span className="flex-1 text-sm font-semibold leading-snug text-[#1A1A1A]">
+            {faq.q}
+          </span>
+          <span
+            className="mt-0.5 shrink-0 text-xl leading-none text-[#1B4332] transition-transform duration-200"
+            style={{ display: 'inline-block', transform: open ? 'rotate(45deg)' : 'rotate(0deg)' }}
+            aria-hidden="true"
+          >
+            +
+          </span>
+        </button>
+      </h3>
       <div
         className="overflow-hidden transition-all duration-300"
         style={{ maxHeight: open ? '500px' : '0px' }}
         aria-hidden={!open}
       >
-        <p className="px-5 pb-4 text-sm leading-relaxed text-[#6B7280]">{faq.a}</p>
+        <p className="px-5 pb-4 text-sm leading-relaxed text-[#4B5563]">{faq.a}</p>
       </div>
     </div>
   );
@@ -168,18 +175,86 @@ export default function PriceGuideClient() {
           className="mb-2 text-3xl font-bold leading-tight text-[#1A1A1A]"
           style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
         >
-          BTO Reno market rates in Singapore for 2026
+          BTO Reno market rates in Singapore for 2026 &amp; 2027
         </h1>
-        <p className="mb-2 text-sm leading-relaxed text-[#6B7280]">
-          Current market rates for common renovation works. Prices are based on a combination of publicly available price lists and actual renovation quotes collected from Singapore homeowners in 2025–2026. Market rate ranges reflect both sources
+        <p className="mb-2 text-sm leading-relaxed text-[#4B5563]">
+          Current Singapore market rates for common BTO renovation works across 2026 and upcoming 2027 key collections. Prices combine publicly published contractor price lists and verified Singapore homeowner quotes.
         </p>
-        <p className="mb-2 text-sm leading-relaxed text-[#6B7280]">
-          We reveal the
-          market rates to you, so you can negotiate with IDs and avoid getting overcharged.
+        <p className="mb-2 text-sm leading-relaxed text-[#4B5563]">
+          Use these unit rates to benchmark itemised ID quotations and avoid overpaying on carpentry, flooring, tiling, or painting.
         </p>
-        <p className="text-xs text-[#9CA3AF]">
-          All prices exclude GST unless otherwise stated. · Last updated April 2026.
+        <p className="text-xs text-[#4B5563]">
+          All prices exclude GST unless otherwise stated. · Last updated December 2026.
         </p>
+      </div>
+
+      {/* Answer-first total BTO budget summary table */}
+      <div className="mx-auto w-full max-w-2xl px-4 pb-4">
+        <div className="overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white">
+          <div className="border-b border-[#E5E0D8] bg-[#F0F7F4] px-5 py-3">
+            <h2
+              className="text-sm font-bold text-[#1B4332]"
+              style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
+            >
+              At-a-Glance: Total BTO Renovation Budget in Singapore (2026 &amp; 2027)
+            </h2>
+          </div>
+          <div className="overflow-x-auto px-5 py-3">
+            <table className="w-full border-collapse text-left text-xs sm:text-sm">
+              <caption className="sr-only">
+                Total Singapore BTO renovation budget by flat size for 2026 and 2027
+              </caption>
+              <thead>
+                <tr className="border-b border-[#E5E0D8] text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
+                  <th scope="col" className="py-2 pr-3">Flat Size</th>
+                  <th scope="col" className="py-2 px-2">Full Custom Market Avg</th>
+                  <th scope="col" className="py-2 pl-2">Verified Nett Package</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F3EFE8] tabular-nums">
+                <tr>
+                  <td className="py-2.5 pr-3 font-semibold text-[#1A1A1A]">
+                    <Link href="/packages/3-room" className="text-[#1B4332] underline underline-offset-2">
+                      3-Room BTO
+                    </Link>
+                  </td>
+                  <td className="py-2.5 px-2 text-[#374151]">$36,100 – $52,500</td>
+                  <td className="py-2.5 pl-2 font-semibold text-[#1B4332]">
+                    <Link href="/packages/3-room/woodates-3-room-signature" className="underline underline-offset-2">
+                      $23,888 nett ($15,888 ex-flooring)
+                    </Link>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-3 font-semibold text-[#1A1A1A]">
+                    <Link href="/packages/4-room" className="text-[#1B4332] underline underline-offset-2">
+                      4-Room BTO
+                    </Link>
+                  </td>
+                  <td className="py-2.5 px-2 text-[#374151]">$50,000 – $61,800</td>
+                  <td className="py-2.5 pl-2 font-semibold text-[#1B4332]">
+                    <Link href="/packages/4-room/woodates-4-room-signature" className="underline underline-offset-2">
+                      $32,888 nett (Flagship)
+                    </Link>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-3 font-semibold text-[#1A1A1A]">
+                    <Link href="/packages/5-room" className="text-[#1B4332] underline underline-offset-2">
+                      5-Room BTO
+                    </Link>
+                  </td>
+                  <td className="py-2.5 px-2 text-[#374151]">$60,600 – $82,400</td>
+                  <td className="py-2.5 pl-2 font-semibold text-[#1B4332]">
+                    <Link href="/packages/5-room/woodates-5-room-signature" className="underline underline-offset-2">
+                      $35,888 nett
+                    </Link>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       {/* CTA */}
@@ -239,19 +314,22 @@ export default function PriceGuideClient() {
       </div>
 
       {/* Full-width apples-to-apples benchmark comparison */}
-      <ComparisonTable />
+      <ComparisonTable heading="2026 & 2027 Singapore BTO Renovation Package Comparison (3-Room, 4-Room & 5-Room)" />
 
       {/* FAQ */}
-      <div className="mx-auto w-full max-w-2xl px-4 pb-6">
-        <p className="mb-3 px-1 text-xs font-semibold uppercase tracking-widest text-[#9CA3AF]">
+      <section className="mx-auto w-full max-w-2xl px-4 pb-6">
+        <h2
+          className="mb-3 px-1 text-lg font-bold text-[#1A1A1A]"
+          style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
+        >
           Frequently asked questions
-        </p>
+        </h2>
         <div className="flex flex-col gap-3">
           {faqs.map((faq) => (
             <FaqAccordion key={faq.q} faq={faq} />
           ))}
         </div>
-      </div>
+      </section>
 
       {/* Sources */}
       <div className="mx-auto w-full max-w-2xl px-4 pb-12">

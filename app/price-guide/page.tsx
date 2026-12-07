@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import PriceGuideClient from './PriceGuideClient';
 
 export const metadata: Metadata = {
-  title: 'BTO Renovation Price Guide Singapore 2026 | Btopackage.sg',
+  title: 'BTO Reno Market Rates in Singapore (2026 & 2027) | Btopackage.sg',
   description:
-    'Check 2026 market rates for BTO renovation. Compare carpentry, flooring, and tiling costs before you negotiate with ID firms. Don’t overpay.',
+    'Check 2026 & 2027 BTO renovation market rates in Singapore. Compare carpentry, flooring, tiling, painting, and fixed BTO packages before you negotiate with ID firms.',
   alternates: {
     canonical: 'https://www.btopackage.sg/price-guide',
   },
   openGraph: {
-    title: 'BTO Renovation Price Guide Singapore 2026 | Btopackage.sg',
+    title: 'BTO Reno Market Rates in Singapore (2026 & 2027) | Btopackage.sg',
     description:
-      "What's a reasonable price to pay for renovation in Singapore in 2026? Market rates for carpentry, flooring, tiling, painting and more.",
+      'What is a reasonable price to pay for a BTO renovation in Singapore in 2026 & 2027? Market rates for carpentry, flooring, tiling, painting, and full packages.',
     url: 'https://www.btopackage.sg/price-guide',
     siteName: 'Btopackage.sg',
     locale: 'en_SG',
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'BTO Renovation Price Guide Singapore 2026',
+  headline: 'BTO Reno market rates in Singapore for 2026 & 2027',
   description:
-    'Market rates for carpentry, flooring, bathroom tiling, painting and more for BTO flats in Singapore.',
+    'Market rates for carpentry, flooring, bathroom tiling, painting and BTO renovation packages in Singapore for 2026 & 2027.',
   datePublished: '2026-03-01',
-  dateModified: '2026-04-08',
+  dateModified: '2026-12-07',
   author: { '@type': 'Person', name: 'Brandon', url: 'https://www.btopackage.sg/about' },
   publisher: { '@type': 'Organization', name: 'Btopackage.sg', url: 'https://www.btopackage.sg' },
   mainEntityOfPage: 'https://www.btopackage.sg/price-guide',
