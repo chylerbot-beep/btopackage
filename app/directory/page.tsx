@@ -49,7 +49,7 @@ const BENCHMARK_FIRMS = [
     credentials: `HDB ${WOODATES_ENTITY.hdbLicenceNumber} · ${WOODATES_ENTITY.bcaRegistration}`,
     packages345: '$23,888 (3R) · $32,888 (4R) · $35,888 (5R) nett',
     scopeSummary:
-      'Full move-in packages incl. vinyl LVT + screeding, E0 kitchen & bedroom wardrobes, doors, shower screens, basic electrical/plumbing & Nippon painting.',
+      'Full move-in packages incl. vinyl LVT + screeding, E0 kitchen & bedroom wardrobes, shower screens, basic electrical/plumbing & Nippon painting.',
     warranty: '24 months workmanship (in-house crew & SILC factory)',
     href: '/packages/4-room/woodates-4-room-signature',
     isExternal: false,

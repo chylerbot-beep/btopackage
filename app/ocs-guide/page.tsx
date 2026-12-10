@@ -305,11 +305,11 @@ export default function OcsGuidePage() {
               className="mt-1 text-xl font-bold text-white"
               style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
             >
-              Opted out of OCS? Compare full move-in BTO packages incl. flooring &amp; doors.
+              Opted out of OCS? Compare full move-in BTO packages incl. flooring &amp; carpentry.
             </h2>
             <p className="mt-1 text-sm text-white/80">
               Full nett packages from $23,888 (3-Room), $32,888 (4-Room), and $35,888 (5-Room) with
-              screeding, vinyl LVT, E0 carpentry, and 5 doors included.
+              screeding, vinyl LVT, E0 carpentry, and shower screens included.
             </p>
           </div>
           <WhatsAppButton

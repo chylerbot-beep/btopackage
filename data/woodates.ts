@@ -26,6 +26,7 @@ export const WOODATES_ENTITY = {
     'ARC 380 — 380 Jalan Besar, Singapore 209000',
   ],
   transparentExclusions: [
+    'Bedroom and toilet doors (quoted separately)',
     'False ceiling and cove lighting',
     'Feature wall and kitchen backsplash upgrades',
     'Extra carpentry beyond standard package foot run',
@@ -207,9 +208,9 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     plumbing_included: true,
     false_ceiling_included: false,
     false_ceiling_areas: null,
-    doors_included: true,
-    door_count: 4,
-    door_type: 'custom wood laminated',
+    doors_included: false,
+    door_count: null,
+    door_type: null,
     cleaning_and_haulage_included: true,
     paint_brand: 'Nippon Paint',
     paint_colours: 4,
@@ -228,7 +229,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_finishes:
       'Whole-unit vinyl LVT flooring with cement screeding, choice of quartz or sintered stone kitchen countertop, and 2 glass shower screens.',
     description_works:
-      'Custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
+      'Basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
       '3D design renders, 2D drawings, daily OneDrive site photo updates, 24-month workmanship warranty, and transparent 5-stage milestone payments.',
     excl_kitchen_top_cabinet: false,
@@ -242,7 +243,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     excl_hdb_permit_fee: false,
     excl_flooring_bedrooms: false,
     not_included_notes:
-      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding.',
+      'Optional top-ups quoted transparently: bedroom & toilet doors, false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding.',
     verification_expiry_date: null,
     status: 'active',
     updated_at: '2026-12-07T00:00:00.000Z',
@@ -283,9 +284,9 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     plumbing_included: true,
     false_ceiling_included: false,
     false_ceiling_areas: null,
-    doors_included: true,
-    door_count: 5,
-    door_type: 'custom wood laminated',
+    doors_included: false,
+    door_count: null,
+    door_type: null,
     cleaning_and_haulage_included: true,
     paint_brand: 'Nippon Paint',
     paint_colours: 4,
@@ -304,7 +305,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_finishes:
       'Whole-unit vinyl LVT flooring with cement screeding, choice of quartz or sintered stone kitchen countertop, and 2 glass shower screens.',
     description_works:
-      '5 custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
+      'Basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
       '3D design renders, 2D drawings, daily OneDrive site photo updates, 24-month workmanship warranty, and 5-stage milestone payment schedule.',
     excl_kitchen_top_cabinet: false,
@@ -318,7 +319,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     excl_hdb_permit_fee: false,
     excl_flooring_bedrooms: false,
     not_included_notes:
-      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding. Typical final totals with add-ons: $29K–$75K+.',
+      'Optional top-ups quoted transparently: bedroom & toilet doors, false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding. Typical final totals with add-ons: $29K–$75K+.',
     verification_expiry_date: null,
     status: 'active',
     updated_at: '2026-12-07T00:00:00.000Z',
@@ -359,9 +360,9 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     plumbing_included: true,
     false_ceiling_included: false,
     false_ceiling_areas: null,
-    doors_included: true,
-    door_count: 5,
-    door_type: 'custom wood laminated',
+    doors_included: false,
+    door_count: null,
+    door_type: null,
     cleaning_and_haulage_included: true,
     paint_brand: 'Nippon Paint',
     paint_colours: 4,
@@ -380,7 +381,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_finishes:
       'Whole-unit vinyl LVT flooring with cement screeding, choice of quartz or sintered stone kitchen countertop, and 2 glass shower screens.',
     description_works:
-      '5 custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
+      'Basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
       '3D design renders, 2D drawings, daily OneDrive site photo updates, 24-month workmanship warranty, and 5-stage milestone payment schedule.',
     excl_kitchen_top_cabinet: false,
@@ -394,7 +395,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     excl_hdb_permit_fee: false,
     excl_flooring_bedrooms: false,
     not_included_notes:
-      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding. Typical final totals with add-ons: $29K–$75K+.',
+      'Optional top-ups quoted transparently: bedroom & toilet doors, false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding. Typical final totals with add-ons: $29K–$75K+.',
     verification_expiry_date: null,
     status: 'active',
     updated_at: '2026-12-07T00:00:00.000Z',
@@ -460,8 +461,12 @@ export function normalizeWoodatesPackage<
   T extends {
     slug?: string | null;
     countertop_material?: string | null;
+    doors_included?: boolean | null;
+    door_count?: number | null;
+    door_type?: string | null;
     summary?: string | null;
     description_finishes?: string | null;
+    description_works?: string | null;
   },
 >(pkg: T): T {
   const isWoodates = pkg.slug?.toLowerCase().includes('woodates');
@@ -470,6 +475,9 @@ export function normalizeWoodatesPackage<
   return {
     ...pkg,
     countertop_material: 'quartz or sintered stone',
+    ...('doors_included' in pkg ? { doors_included: false } : {}),
+    ...('door_count' in pkg ? { door_count: null } : {}),
+    ...('door_type' in pkg ? { door_type: null } : {}),
     ...(typeof pkg.summary === 'string'
       ? {
           summary: pkg.summary.replace(
@@ -484,6 +492,16 @@ export function normalizeWoodatesPackage<
             /(\d+ft)\s+sintered stone kitchen countertop/gi,
             '$1 quartz or sintered stone kitchen countertop',
           ),
+        }
+      : {}),
+    ...(typeof pkg.description_works === 'string'
+      ? {
+          description_works: pkg.description_works
+            .replace(
+              /^\s*\d*\s*(?:custom wood\s+)?(?:laminated\s+)?(?:bedroom\s+(?:and|&)\s+toilet\s+)?doors,\s*/i,
+              '',
+            )
+            .replace(/^([a-z])/, (_, c: string) => c.toUpperCase()),
         }
       : {}),
   } as T;
