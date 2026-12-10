@@ -4,11 +4,11 @@ import type { FlatType } from '@/lib/types';
 export const WOODATES_ENTITY = {
   brandName: 'Woodates Design & Build',
   legalEntities: [
-    'Woodates Design and Build Pte. Ltd. (UEN 202452323H)',
-    'Woodates Carpentry Pte. Ltd. (HDB licensed since 2018)',
+    'Woodates Design and Build Pte. Ltd. (UEN 202452323H · BCA CR06 L1)',
+    'Woodates Carpentry Pte. Ltd. (UEN 201822785Z · HDB HB-01-5551C since 2018 · BCA CR06 L1 — executes HDB-licensed works)',
   ],
   hdbLicenceNumber: 'HB-01-5551C',
-  generalBuilderLicence: 'General Builder Class 2 License',
+  bcaRegistration: 'BCA CR06 (L1)',
   hdbLicensedSince: 2018,
   projectsCompleted: '300+',
   warrantyMonths: 24,
@@ -20,7 +20,7 @@ export const WOODATES_ENTITY = {
   factoryAndCrew:
     'In-house carpentry factory (SILC Johor) plus full in-house carpenters, electricians, plumbers, painters, and ceiling crew. Includes daily site photo updates shared via OneDrive.',
   materialsAndQuality:
-    'E0 low-formaldehyde plywood and glue, AVIO/Blum soft-closing hinges and drawer runners, ABS edging, laminates up to $58/sheet (any Singapore brand), 3 complimentary drawers per 10ft kitchen bottom cabinet, and Melmer/Aurastone/Lian Hin sintered stone options.',
+    'E0 low-formaldehyde plywood and glue, AVIO/Blum soft-closing hinges and drawer runners, ABS edging, laminates up to $58/sheet (any Singapore brand), 3 complimentary drawers per 10ft kitchen bottom cabinet, and choice of quartz or sintered stone kitchen countertop (Melmer/Aurastone/Lian Hin options).',
   showrooms: [
     'Pioneer Centre — 1 Soon Lee St #02-64, Singapore 627605',
     'ARC 380 — 380 Jalan Besar, Singapore 209000',
@@ -28,7 +28,6 @@ export const WOODATES_ENTITY = {
   transparentExclusions: [
     'False ceiling and cove lighting',
     'Feature wall and kitchen backsplash upgrades',
-    'Sintered stone countertop top-up (quartz countertop is base)',
     'Extra carpentry beyond standard package foot run',
     'Glass partitions and bi-fold doors',
     'Bomb shelter cladding',
@@ -199,7 +198,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     flooring_rooms_covered: 'Living room + 2 bedrooms',
     vinyl_thickness_mm: 5,
     screeding_included: true,
-    countertop_material: 'quartz',
+    countertop_material: 'quartz or sintered stone',
     countertop_length_ft: 10,
     countertop_backsplash: false,
     shower_screens_included: true,
@@ -227,7 +226,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_carpentry:
       'Kitchen top and bottom cabinets plus master and common bedroom wardrobes built with E0 low-formaldehyde plywood and laminates up to $58/sheet (any SG brand).',
     description_finishes:
-      'Whole-unit vinyl LVT flooring with cement screeding, quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
+      'Whole-unit vinyl LVT flooring with cement screeding, choice of quartz or sintered stone kitchen countertop, and 2 glass shower screens.',
     description_works:
       'Custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
@@ -243,7 +242,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     excl_hdb_permit_fee: false,
     excl_flooring_bedrooms: false,
     not_included_notes:
-      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, sintered stone top-up (quartz base), extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding.',
+      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding.',
     verification_expiry_date: null,
     status: 'active',
     updated_at: '2026-12-07T00:00:00.000Z',
@@ -275,7 +274,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     flooring_rooms_covered: 'Living room + 3 bedrooms',
     vinyl_thickness_mm: 5,
     screeding_included: true,
-    countertop_material: 'quartz',
+    countertop_material: 'quartz or sintered stone',
     countertop_length_ft: 15,
     countertop_backsplash: false,
     shower_screens_included: true,
@@ -303,7 +302,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_carpentry:
       'Kitchen top and bottom cabinets plus master and common bedroom wardrobes built with E0 low-formaldehyde plywood and laminates up to $58/sheet (any SG brand).',
     description_finishes:
-      'Whole-unit vinyl LVT flooring with cement screeding, quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
+      'Whole-unit vinyl LVT flooring with cement screeding, choice of quartz or sintered stone kitchen countertop, and 2 glass shower screens.',
     description_works:
       '5 custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
@@ -319,7 +318,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     excl_hdb_permit_fee: false,
     excl_flooring_bedrooms: false,
     not_included_notes:
-      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, sintered stone top-up (quartz base), extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding. Typical final totals with add-ons: $29K–$75K+.',
+      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding. Typical final totals with add-ons: $29K–$75K+.',
     verification_expiry_date: null,
     status: 'active',
     updated_at: '2026-12-07T00:00:00.000Z',
@@ -351,7 +350,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     flooring_rooms_covered: 'Living/dining + 3 bedrooms',
     vinyl_thickness_mm: 5,
     screeding_included: true,
-    countertop_material: 'quartz',
+    countertop_material: 'quartz or sintered stone',
     countertop_length_ft: 15,
     countertop_backsplash: false,
     shower_screens_included: true,
@@ -379,7 +378,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     description_carpentry:
       'Kitchen top and bottom cabinets plus master and common bedroom wardrobes built with E0 low-formaldehyde plywood and laminates up to $58/sheet (any SG brand).',
     description_finishes:
-      'Whole-unit vinyl LVT flooring with cement screeding, quartz countertop base (sintered stone top-up optional), and 2 glass shower screens.',
+      'Whole-unit vinyl LVT flooring with cement screeding, choice of quartz or sintered stone kitchen countertop, and 2 glass shower screens.',
     description_works:
       '5 custom wood bedroom and toilet doors, basic electrical points, basic plumbing installation (sink, tap, basin), full-unit painting, and site cleaning/haulage by in-house crew.',
     description_service:
@@ -395,7 +394,7 @@ export const VERIFIED_WOODATES_PACKAGES: VerifiedPackageDetail[] = [
     excl_hdb_permit_fee: false,
     excl_flooring_bedrooms: false,
     not_included_notes:
-      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, sintered stone top-up (quartz base), extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding. Typical final totals with add-ons: $29K–$75K+.',
+      'Optional top-ups quoted transparently: false ceiling + cove lighting, feature wall/backsplash upgrades, extra carpentry beyond standard run, glass partitions/bi-fold doors, and bomb shelter cladding. Typical final totals with add-ons: $29K–$75K+.',
     verification_expiry_date: null,
     status: 'active',
     updated_at: '2026-12-07T00:00:00.000Z',
@@ -457,6 +456,39 @@ export function normalizeWoodatesFirm<
   };
 }
 
+export function normalizeWoodatesPackage<
+  T extends {
+    slug?: string | null;
+    countertop_material?: string | null;
+    summary?: string | null;
+    description_finishes?: string | null;
+  },
+>(pkg: T): T {
+  const isWoodates = pkg.slug?.toLowerCase().includes('woodates');
+  if (!isWoodates) return pkg;
+
+  return {
+    ...pkg,
+    countertop_material: 'quartz or sintered stone',
+    ...(typeof pkg.summary === 'string'
+      ? {
+          summary: pkg.summary.replace(
+            /E0-grade boards and sintered stone\b/gi,
+            'E0-grade boards and quartz or sintered stone',
+          ),
+        }
+      : {}),
+    ...(typeof pkg.description_finishes === 'string'
+      ? {
+          description_finishes: pkg.description_finishes.replace(
+            /(\d+ft)\s+sintered stone kitchen countertop/gi,
+            '$1 quartz or sintered stone kitchen countertop',
+          ),
+        }
+      : {}),
+  } as T;
+}
+
 /**
  * Merge Supabase package rows with verified Woodates 3/4/5-Room packages.
  * Any matching (flat_type, slug) row already in Supabase takes precedence.
@@ -466,11 +498,12 @@ export function mergeWithVerifiedPackages(
   filterFlatType?: FlatType,
 ): PackageRow[] {
   const normalizedDbPackages = dbPackages.map((pkg) => {
-    if (!pkg.id_firm) return pkg;
-    const normalizedFirm = Array.isArray(pkg.id_firm)
-      ? pkg.id_firm.map((f) => normalizeWoodatesFirm(f))
-      : normalizeWoodatesFirm(pkg.id_firm);
-    return { ...pkg, id_firm: normalizedFirm };
+    const normalizedPkg = normalizeWoodatesPackage(pkg);
+    if (!normalizedPkg.id_firm) return normalizedPkg;
+    const normalizedFirm = Array.isArray(normalizedPkg.id_firm)
+      ? normalizedPkg.id_firm.map((f) => normalizeWoodatesFirm(f))
+      : normalizeWoodatesFirm(normalizedPkg.id_firm);
+    return { ...normalizedPkg, id_firm: normalizedFirm };
   });
 
   const existingKeys = new Set(

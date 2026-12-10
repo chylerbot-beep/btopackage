@@ -116,7 +116,7 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
       'Blum soft-closing hinges, silent drawer runners & ABS edging',
       'Full 2-bathroom floor + wall tile overlays with recessed niches',
       '12mm sintered stone tops & backsplashes',
-      '24-month workmanship warranty + HDB-registered & General Builder Class 2 contractor',
+      '24-month workmanship warranty + HDB-registered & BCA CR06 (L1) contractor',
     ],
   },
   {
@@ -166,7 +166,7 @@ export const REAL_BTO_CONTRACTS: RealBtoContractStudy[] = [
       'E0 low-formaldehyde plywood + soft-closing hardware',
       '20ft kitchen + island + pantry + full foyer/living/3-bedroom custom carpentry',
       '6-panel synchronised slim-profile glass kitchen partition',
-      '24-month workmanship warranty + HDB-registered & General Builder Class 2 contractor',
+      '24-month workmanship warranty + HDB-registered & BCA CR06 (L1) contractor',
     ],
   },
 ];

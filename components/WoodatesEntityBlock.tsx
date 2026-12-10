@@ -12,7 +12,7 @@ export default function WoodatesEntityBlock() {
           Verified Partner Profile: {WOODATES_ENTITY.brandName}
         </h2>
         <span className="rounded-full bg-[#1B4332] px-3 py-1 text-xs font-semibold text-white">
-          Verified Partner · HDB {WOODATES_ENTITY.hdbLicenceNumber} · {WOODATES_ENTITY.generalBuilderLicence}
+          Verified Partner · HDB {WOODATES_ENTITY.hdbLicenceNumber} · {WOODATES_ENTITY.bcaRegistration}
         </span>
       </div>
 

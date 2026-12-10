@@ -10,6 +10,7 @@ import WoodatesEntityBlock from '@/components/WoodatesEntityBlock';
 import {
   getVerifiedPackageDetail,
   normalizeWoodatesFirm,
+  normalizeWoodatesPackage,
   VERIFIED_WOODATES_PACKAGES,
 } from '@/data/woodates';
 import { createPublicServerClient } from '@/lib/supabase/server';
@@ -135,7 +136,7 @@ async function fetchPackage(flatType: string, slug: string) {
     .maybeSingle();
 
   if (pkg) {
-    return pkg as (typeof pkg & PackageDescriptionFields);
+    return normalizeWoodatesPackage(pkg as (typeof pkg & PackageDescriptionFields));
   }
 
   return getVerifiedPackageDetail(flatType, slug);

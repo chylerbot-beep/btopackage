@@ -46,7 +46,7 @@ const BENCHMARK_FIRMS = [
   {
     name: 'Woodates Design & Build',
     status: 'Verified Partner',
-    credentials: `HDB ${WOODATES_ENTITY.hdbLicenceNumber} · ${WOODATES_ENTITY.generalBuilderLicence}`,
+    credentials: `HDB ${WOODATES_ENTITY.hdbLicenceNumber} · ${WOODATES_ENTITY.bcaRegistration}`,
     packages345: '$23,888 (3R) · $32,888 (4R) · $35,888 (5R) nett',
     scopeSummary:
       'Full move-in packages incl. vinyl LVT + screeding, E0 kitchen & bedroom wardrobes, doors, shower screens, basic electrical/plumbing & Nippon painting.',
@@ -90,9 +90,9 @@ const HDB_VERIFICATION_STEPS = [
     linkLabel: 'Open official HDB DRC lookup tool ↗',
   },
   {
-    title: '2. Match ACRA UEN and BCA General Builder Class 2 on your contract',
+    title: '2. Match ACRA UEN and BCA registration (CR06 / builder licence) on your contract',
     detail:
-      'Verify that the company name and ACRA UEN printed on the quotation, invoice, and deposit receipt match the licensed entity—not an unrelated marketing brand—and check General Builder Class 2 standing for builder works.',
+      'Verify that the company name and ACRA UEN printed on the quotation, invoice, and deposit receipt match the licensed entity—not an unrelated marketing brand—and check active BCA CRS registration (e.g. CR06 Interior Decoration & Finishing Works) on BCA’s directory.',
     linkHref: null,
     linkLabel: null,
   },
@@ -250,7 +250,7 @@ export default async function DirectoryPage() {
                         )}
                         {isWoodates && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-[#F0FDF4] px-2.5 py-1 text-xs font-medium text-[#15803D]">
-                            ✓ {WOODATES_ENTITY.generalBuilderLicence}
+                            ✓ {WOODATES_ENTITY.bcaRegistration}
                           </span>
                         )}
                         {firm.google_rating != null && (

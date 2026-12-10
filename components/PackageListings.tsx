@@ -85,7 +85,8 @@ function getScopeTags(pkg: PackageRow): { tags: string[]; overflow: number } {
   else if (ft === 'vinyl') all.push('Vinyl flooring');
 
   const ct = pkg.countertop_material;
-  if (ct === 'sintered') all.push('Sintered stone countertop');
+  if (ct === 'quartz or sintered stone') all.push('Quartz / sintered stone countertop');
+  else if (ct === 'sintered') all.push('Sintered stone countertop');
   else if (ct === 'quartz') all.push('Quartz countertop');
   else if (ct === 'kompacplus') all.push('Kompacplus countertop');
 
