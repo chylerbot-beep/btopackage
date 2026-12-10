@@ -142,7 +142,7 @@ export default function ComparisonTable({
     : '2026 Singapore BTO Renovation Package Comparison (3-Room, 4-Room & 5-Room)';
 
   const defaultSubheading =
-    'Apples-to-apples scope comparison across verified partner packages, publicly published 2026 Singapore BTO packages, and full-home market averages. Swipe horizontally on mobile — provider, price, and trade count stay pinned on the left.';
+    'Apples-to-apples scope comparison across verified packages, publicly published 2026 Singapore BTO packages, and full-home market averages. Swipe horizontally on mobile — provider, price, and trade count stay pinned on the left.';
 
   const wideStickyEnabled = !narrowContainer;
 
@@ -272,7 +272,7 @@ export default function ComparisonTable({
                             <div className="flex flex-wrap items-center gap-1.5">
                               {row.isVerifiedPartner && (
                                 <span className="inline-block rounded-full bg-[#1B4332] px-2 py-0.5 text-[10px] font-semibold text-white">
-                                  Verified Partner
+                                  Verified
                                 </span>
                               )}
                               {isMarketRow && (

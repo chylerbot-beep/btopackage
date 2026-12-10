@@ -471,7 +471,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <span className="inline-block rounded-full bg-[#1B4332] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-              Verified Partner
+              Verified
             </span>
             <p className="mt-2 font-[family-name:var(--font-bricolage-grotesque)] text-4xl font-bold text-[#1B4332]">
               ${priceLabel} nett

@@ -298,7 +298,7 @@ export default function ElectricalCostPage() {
           <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#1B4332] p-6 text-white sm:flex-row sm:items-center">
             <div className="max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-wide text-white/75">
-                Verified Partner · HDB {WOODATES_ENTITY.hdbLicenceNumber} · In-House Electricians
+                Verified · HDB {WOODATES_ENTITY.hdbLicenceNumber} · In-House Electricians
               </p>
               <h2
                 className="mt-1 text-xl font-bold text-white"

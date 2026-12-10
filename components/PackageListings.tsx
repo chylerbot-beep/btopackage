@@ -200,7 +200,7 @@ function TrustPill({ firm }: { firm: FirmRow }) {
         className="inline-block rounded-[20px] px-[9px] py-[2px] text-[12px] font-semibold"
         style={{ border: '1.5px solid #16A34A', color: '#FFFFFF', background: 'rgba(22,163,74,0.85)' }}
       >
-        Verified Partner
+        Verified
       </span>
     );
   }

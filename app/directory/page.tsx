@@ -45,7 +45,7 @@ const HDB_DRC_URL =
 const BENCHMARK_FIRMS = [
   {
     name: 'Woodates Design & Build',
-    status: 'Verified Partner',
+    status: 'Verified',
     credentials: `HDB ${WOODATES_ENTITY.hdbLicenceNumber} · ${WOODATES_ENTITY.bcaRegistration}`,
     packages345: '$23,888 (3R) · $32,888 (4R) · $35,888 (5R) nett',
     scopeSummary:
@@ -186,23 +186,23 @@ export default async function DirectoryPage() {
             HDB-Licensed Interior Design Firms in Singapore
           </h1>
           <p className="mt-3 max-w-3xl text-base text-white/85">
-            Compare verified HDB-licensed BTO renovation partners alongside live-checked 2026
-            Singapore public package benchmarks. Every partner listing shows exact licence numbers,
+            Compare verified HDB-licensed BTO renovation firms alongside live-checked 2026
+            Singapore public package benchmarks. Every verified listing shows exact licence numbers,
             warranty terms, and line-by-line inclusions across 3-Room, 4-Room, and 5-Room BTO flats.
           </p>
         </div>
       </section>
 
-      {/* Section 1: Verified Partner Firms */}
+      {/* Section 1: Verified Firms */}
       <section className="mx-auto w-full max-w-5xl px-4 py-10">
         <h2
           className="text-2xl font-bold text-[#1A1A1A]"
           style={{ fontFamily: 'var(--font-bricolage-grotesque)' }}
         >
-          1. Verified HDB-Licensed Partner Firms ({firms.length})
+          1. Verified HDB-Licensed Firms ({firms.length})
         </h2>
         <p className="mt-2 text-sm text-[#4B5563]">
-          Partners listed below have verified HDB DRC registration and published line-by-line BTO
+          Firms listed below have verified HDB DRC registration and published line-by-line BTO
           package scopes. Contact firms directly via WhatsApp on each package page.
         </p>
 
@@ -231,7 +231,7 @@ export default async function DirectoryPage() {
                           {firm.name}
                         </h3>
                         <span className="rounded-full bg-[#1B4332] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                          Verified Partner
+                          Verified
                         </span>
                       </div>
 
@@ -329,7 +329,7 @@ export default async function DirectoryPage() {
             2. 2026 Singapore BTO Package Firms Side-by-Side Overview
           </h2>
           <p className="mt-2 text-sm text-[#4B5563]">
-            Verified partner listings compared alongside publicly published 2026 Singapore BTO
+            Verified listings compared alongside publicly published 2026 Singapore BTO
             package benchmarks (last checked {BENCHMARK_VERIFIED_DATE}). For trade-by-trade scope
             matrices, open the{' '}
             <Link href="/packages/3-room" className="font-semibold underline underline-offset-2">

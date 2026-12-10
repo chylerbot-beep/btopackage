@@ -314,7 +314,7 @@ export default async function Home() {
               },
               {
                 title: 'Transparent workmanship warranty & milestone schedule',
-                body: 'Every verified partner listing states exact workmanship warranty duration, optional top-up exclusions, and milestone payment stages upfront so homeowners know what is covered before signing.',
+                body: 'Every verified listing states exact workmanship warranty duration, optional top-up exclusions, and milestone payment stages upfront so homeowners know what is covered before signing.',
               },
               {
                 title: 'Solid Google rating',
